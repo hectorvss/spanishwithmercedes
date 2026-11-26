@@ -69,6 +69,8 @@
     { es:'¿"Callaos" o "Callaros"? La ficha del error', en:'"Callaos" or "Callaros"? The Common-Mistake Card', type:'pdf', level:'B1', url:'free-pdf.html#card-callaos', kw:'callaos callaros callad imperativo vosotros regular verbos os la d desaparece sentaos levantaos marchaos vestios idos iros ejercicios errores frecuentes' },
     { es:'"Portazo" no es "una puerta impresionante": el sufijo -AZO (2/4)', en:'"Portazo" Isn’t "An Impressive Door": The Suffix -AZO (2/4)', type:'video', level:'B1-C1', url:'videos.html#video-azo-golpe', kw:'sufijo azo golpe portazo codazo cabezazo puñetazo manotazo balonazo sartenazo raquetazo bastonazo mazazo aumentativos español vocabulario' },
     { es:'"Portazo" no es "una puerta impresionante": el sufijo -AZO (2/4)', en:'"Portazo" Isn’t "An Impressive Door": The Suffix -AZO (2/4)', type:'pdf', level:'B1-C1', url:'free-pdf.html#card-azo-golpe', kw:'sufijo azo golpe portazo codazo cabezazo puñetazo manotazo balonazo sartenazo raquetazo bastonazo mazazo aumentativos español vocabulario ejercicios soluciones' },
+    { es:'Acentuación en español: ¿cuándo llevan tilde las palabras agudas?', en:'Accent Marks in Spanish: When Do "Aguda" Words Take a Tilde?', type:'video', level:'A2-B1', url:'videos.html#video-agudas', from:'2026-11-27T08:00:00+01:00', kw:'acentuacion tilde acento silaba silabas separar silabas tonica aguda agudas palabras agudas sofa cafe cancion reloj pared robot robots vocal n s syllable syllables stress accent mark written accent short' },
+    { es:'Las sílabas y las palabras agudas: acentuación', en:'Syllables and Aguda Words: Accent Marks', type:'pdf', level:'A2-B1', url:'free-pdf.html#card-agudas', from:'2026-11-27T08:00:00+01:00', kw:'acentuacion tilde acento silaba silabas separar silabas tonica aguda agudas palabras agudas sofa cafe cancion reloj pared robot robots vocal n s syllable syllables stress accent mark written accent ejercicios' },
     { es:'¿Por qué "examen" no lleva tilde y "exámenes" sí?', en:'Why "Examen" Has No Accent but "Exámenes" Does', type:'video', level:'A2-B1', url:'videos.html#video-examen', from:'2026-11-21T13:00:00+01:00', kw:'examen examenes exámenes tilde acento acentuacion ortografia aguda llana esdrujula resumen volumen imagen imagenes joven jovenes cancion canciones caracter exam accent mark spelling stress plural short' },
     { es:'Examen y exámenes: la tilde en el plural', en:'Examen and Exámenes: The Accent Mark in the Plural', type:'pdf', level:'A2-B1', url:'free-pdf.html#card-examen', from:'2026-11-21T13:00:00+01:00', kw:'examen examenes exámenes tilde acento acentuacion ortografia aguda llana esdrujula resumen volumen imagen imagenes joven jovenes cancion canciones caracter exam accent mark spelling stress plural ejercicios' },
     { es:'Juego: el cazador de tildes (examen / exámenes)', en:'Game: The Accent Hunter (Examen / Exámenes)', type:'juego', level:'A2-B1', url:'juego-cazador-de-tildes.html', from:'2026-11-21T13:00:00+01:00', kw:'juego cazador tildes acento examen examenes aguda llana esdrujula plural game accent hunter' },
@@ -271,3 +273,10 @@
   }
   window.addEventListener('hashchange', revealHash);
 })();
+
+/* Items marked data-reveal-from (menu links, blocks…) stay hidden until that moment. */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-reveal-from]').forEach(function (e) {
+    if (Date.parse(e.getAttribute('data-reveal-from')) <= Date.now()) { e.style.display = ''; e.removeAttribute('data-reveal-from'); }
+  });
+});
