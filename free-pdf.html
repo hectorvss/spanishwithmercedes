@@ -514,6 +514,13 @@
       <span class="lang-es">Deslices que se oyen a diario, tanto en estudiantes como en nativos. Cada ficha muestra el error, la forma correcta y por qué se produce.</span>
     </p>
     <div class="pdf-grid">
+      <div id="card-superbien" data-added="2026-12-01T19:57:00+01:00" data-show-from="2026-12-01T19:57:00+01:00" class="pdf-card" onclick="openLesson('card-superbien')" style="border-color:#B8412F; display:flex; flex-direction:column; cursor:pointer;">
+        <div class="pdf-card__icon" style="background:#B8412F;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5 5.9.7-4.3 4 1.1 5.8L12 16.2 6.8 19l1.1-5.8-4.3-4 5.9-.7z"/></svg></div>
+        <div class="pdf-card__level">A2 – B1 ⭐</div>
+        <div class="pdf-card__title"><span class="lang-en">"Superbién", "super bien" or "súper bien": only one is correct</span><span class="lang-es">Superbién, super bien o súper bien: solo una es correcta</span></div>
+        <div class="pdf-card__desc"><span class="lang-en">Is it "súper bien", "super bien" or "superbién"? Only one is correct. Learn when super- is a prefix (glued and with no accent: superhéroe, superrápido), when súper is a word of its own (with a tilde: voy al súper, lo pasé súper) and why superbién does take an accent. Free guide with a mini-test, a two-question flowchart and 14 exercises with answers.</span><span class="lang-es">¿Se escribe «súper bien», «super bien» o «superbién»? Solo una es correcta. Aprende cuándo super- es un prefijo (va pegado y sin tilde: superhéroe, superrápido), cuándo súper es una palabra independiente (lleva tilde: voy al súper, lo pasé súper) y por qué superbién sí lleva tilde. Guía gratuita con mini-test, esquema de dos preguntas y 14 ejercicios con soluciones.</span></div>
+        <div class="pdf-card__download" style="margin-top:auto; padding-top:12px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg><span class="lang-en">See more</span><span class="lang-es">Ver más</span></div>
+      </div>
       <div id="card-examen" data-added="2026-11-21T13:00:00+01:00" data-show-from="2026-11-21T13:00:00+01:00" class="pdf-card" onclick="openLesson('card-examen')" style="border-color:#B8412F; display:flex; flex-direction:column; cursor:pointer;">
         <div class="pdf-card__icon" style="background:#B8412F;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div>
         <div class="pdf-card__level">A2 – B1 ⭐</div>
@@ -1479,6 +1486,20 @@
         {bad:'Es un chico alto (= habla fuerte)', good:'Es un chico que habla muy alto'}
       ]
     },
+    'card-superbien': {
+      color:'#B8412F', level:'A2 – B1',
+      icon:'<path d="M12 3l2.5 5.5 5.9.7-4.3 4 1.1 5.8L12 16.2 6.8 19l1.1-5.8-4.3-4 5.9-.7z"/>',
+      title:{en:'"Superbién", "super bien" or "súper bien": only one is correct', es:'Superbién, super bien o súper bien: solo una es correcta'},
+      desc:{en:'Is it "súper bien", "super bien" or "superbién"? Only one is correct. Learn when super- is a prefix (glued and with no accent: superhéroe, superrápido), when súper is a word of its own (with a tilde: voy al súper, lo pasé súper) and why superbién does take an accent. Free guide with a mini-test, a two-question flowchart and 14 exercises with answers.',
+            es:'¿Se escribe «súper bien», «super bien» o «superbién»? Solo una es correcta. Aprende cuándo super- es un prefijo (va pegado y sin tilde: superhéroe, superrápido), cuándo súper es una palabra independiente (lleva tilde: voy al súper, lo pasé súper) y por qué superbién sí lleva tilde. Guía gratuita con mini-test, esquema de dos preguntas y 14 ejercicios con soluciones.'},
+      pdf:'DESCARGABLES_PDF/SUPER/SUPER_Descargable.pdf',
+      video:'https://youtube.com/shorts/gUAzKXJVBZk',
+      contrast:[
+        {bad:'Estoy súper bien', good:'Estoy superbién'},
+        {bad:'Es un súper héroe', good:'Es un superhéroe'},
+        {bad:'Voy al super a comprar pan', good:'Voy al súper a comprar pan'}
+      ]
+    },
     'card-examen': {
       color:'#B8412F', level:'A2 – B1',
       icon:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
@@ -1812,7 +1833,7 @@
     });
   });
 </script>
-<script src="search.js?v=54"></script>
+<script src="search.js?v=55"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>
