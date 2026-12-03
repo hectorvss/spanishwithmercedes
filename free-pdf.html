@@ -805,6 +805,13 @@
       <span class="lang-es">Guías de vocabulario</span>
     </div>
     <div class="pdf-grid">
+      <div id="card-tortilla" data-added="2026-12-04T18:00:00+01:00" data-show-from="2026-12-04T18:00:00+01:00" class="pdf-card" onclick="openLesson('card-tortilla')" style="border-color:#A93226; display:flex; flex-direction:column; cursor:pointer;">
+        <div class="pdf-card__icon" style="background:#A93226;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        <div class="pdf-card__level">B1 – B2 ⭐</div>
+        <div class="pdf-card__title"><span class="lang-en">Darle la vuelta a la tortilla: how to say "to turn the tables" in Spanish</span><span class="lang-es">Darle la vuelta a la tortilla: cómo decir «turn the tables» en español</span></div>
+        <div class="pdf-card__desc"><span class="lang-en">The Spanish way to say "to turn the tables" comes from the kitchen: darle la vuelta a la tortilla. Learn its three uses (a comeback, reversed roles, a new point of view), how to use it (dar la vuelta, darse la vuelta, volverse la tortilla, cambiar las tornas), 14 example sentences and a short dialogue, and how it compares with English (to turn the tables), French (renverser la situation) and Portuguese (virar o jogo). Free illustrated guide, no exercises.</span><span class="lang-es">La forma española de decir «turn the tables» viene de la cocina: darle la vuelta a la tortilla. Aprende sus tres usos (una remontada, los papeles que cambian, otro punto de vista), cómo se usa (dar la vuelta, darse la vuelta, volverse la tortilla, cambiar las tornas), 14 frases de ejemplo y un mini-diálogo, y cómo se compara con el inglés (to turn the tables), el francés (renverser la situation) y el portugués (virar o jogo). Guía gratuita ilustrada, sin ejercicios.</span></div>
+        <div class="pdf-card__download" style="margin-top:auto; padding-top:12px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg><span class="lang-en">See more</span><span class="lang-es">Ver más</span></div>
+      </div>
       <div id="card-alto" data-added="2026-11-14T12:00:00+01:00" data-show-from="2026-11-14T12:00:00+01:00" class="pdf-card" onclick="openLesson('card-alto')" style="border-color:#2E86AB; display:flex; flex-direction:column; cursor:pointer;">
         <div class="pdf-card__icon" style="background:#2E86AB;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/><path d="M4 22h16"/></svg></div>
         <div class="pdf-card__level">A2 – B1 ⭐</div>
@@ -1472,6 +1479,20 @@
         {bad:'¿Te ha gustado? — Sí, muy', good:'¿Te ha gustado? — Sí, mucho'}
       ]
     },
+    'card-tortilla': {
+      color:'#A93226', level:'B1 – B2',
+      icon:'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',
+      title:{en:'Darle la vuelta a la tortilla: how to say "to turn the tables" in Spanish', es:'Darle la vuelta a la tortilla: cómo decir «turn the tables» en español'},
+      desc:{en:'The Spanish way to say "to turn the tables" comes from the kitchen: darle la vuelta a la tortilla. Learn its three uses (a comeback, reversed roles, a new point of view), how to use it (dar la vuelta, darse la vuelta, volverse la tortilla, cambiar las tornas), 14 example sentences and a short dialogue, and how it compares with English (to turn the tables), French (renverser la situation) and Portuguese (virar o jogo). Free illustrated guide, no exercises.',
+            es:'La forma española de decir «turn the tables» viene de la cocina: darle la vuelta a la tortilla. Aprende sus tres usos (una remontada, los papeles que cambian, otro punto de vista), cómo se usa (dar la vuelta, darse la vuelta, volverse la tortilla, cambiar las tornas), 14 frases de ejemplo y un mini-diálogo, y cómo se compara con el inglés (to turn the tables), el francés (renverser la situation) y el portugués (virar o jogo). Guía gratuita ilustrada, sin ejercicios.'},
+      pdf:'DESCARGABLES_PDF/DAR_LA_VUELTA_A_LA_TORTILLA/DAR_LA_VUELTA_A_LA_TORTILLA_Descargable.pdf',
+      video:'https://youtube.com/shorts/jI6-leVbnTg',
+      contrast:[
+        {bad:'Giraron las mesas', good:'Cambiaron las tornas'},
+        {bad:'Dar la vuelta a las mesas', good:'Darle la vuelta a la tortilla'},
+        {bad:'Cambió la chaqueta (= dio la vuelta a la situación)', good:'Cambió de bando (= retourner sa veste)'}
+      ]
+    },
     'card-alto': {
       color:'#2E86AB', level:'A2 – B1',
       icon:'<path d="M12 19V5M5 12l7-7 7 7"/><path d="M4 22h16"/>',
@@ -1833,7 +1854,7 @@
     });
   });
 </script>
-<script src="search.js?v=55"></script>
+<script src="search.js?v=56"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>
