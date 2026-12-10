@@ -6,3 +6,5 @@ create_dele_*.js
 DESCARGABLES_PDF/DESCRIPCIONES_YOUTUBE/
 # Guía "Echo o hecho": retirada de la web por ahora (el archivo sigue guardado aquí)
 DESCARGABLES_PDF/ECHO_HECHO/
+# Fuente del PDF B2 (generador y copia base): no se publica
+DESCARGABLES_PDF/DELE_B2/fuente_pdf/

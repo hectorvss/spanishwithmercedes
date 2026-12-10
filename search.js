@@ -124,6 +124,9 @@
     { es:'Examen de Práctica DELE B2', en:'DELE B2 Practice Exam', type:'dele', level:'B2', url:'dele.html#b2', kw:'dele b2 examen práctica descarga pdf practice exam avanzado' },
     { es:'Examen de Práctica DELE C1', en:'DELE C1 Practice Exam', type:'dele', level:'C1', url:'dele.html#c1', kw:'dele c1 examen práctica descarga pdf practice exam superior' },
     { es:'Examen de Práctica DELE C2', en:'DELE C2 Practice Exam', type:'dele', level:'C2', url:'dele.html#c2', kw:'dele c2 examen práctica descarga pdf practice exam maestría' },
+    { es:'Modelos de examen, fechas 2027 y simulacros DELE', en:'DELE Exam Models, 2027 Dates & Mock Exams', type:'dele', level:'A1-C2', url:'dele-modelos.html', kw:'dele modelos examen fechas convocatorias 2027 inscripción plazo calendario simulacro calculadora nota apto contador palabras cronómetro oral exam dates registration deadline mock' },
+    { es:'Simulacro DELE B1 interactivo', en:'Interactive DELE B1 Mock Exam', type:'dele', level:'B1', url:'simulacro-dele-b1.html', kw:'simulacro dele b1 examen online interactivo cronometrado corrección automática mock exam timed online test' },
+    { es:'Simulacro DELE B2 interactivo', en:'Interactive DELE B2 Mock Exam', type:'dele', level:'B2', url:'simulacro-dele-b2.html', kw:'simulacro dele b2 examen online interactivo cronometrado corrección automática avanzado mock exam timed online test' },
 
     // ── CULTURA ───────────────────────────────────────────────────────
     { es:'Cultura Española', en:'Spanish Culture', type:'cultura', level:'', url:'culture.html', kw:'cultura españa literatura fiestas arte culture spain cinema art literature historia fiestas' },
