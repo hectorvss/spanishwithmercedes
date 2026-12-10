@@ -5,8 +5,8 @@
 const translations = {
   en: {
     // Banner
-    'banner.text': 'New Spanish lesson every week! Subscribe and never miss a class.',
-    'banner.cta': 'Subscribe now',
+    'banner.text': 'A new Spanish lesson every week on YouTube! Subscribe to the channel so you never miss a video.',
+    'banner.cta': 'Subscribe on YouTube',
     // Nav
     'nav.home': 'Home', 'nav.videos': 'Videos', 'nav.pdf': 'Free PDF',
     'nav.dele': 'DELE', 'nav.culture': 'Culture', 'nav.games': 'Games', 'nav.subscribe': 'Watch Free',
@@ -129,8 +129,8 @@ const translations = {
     'culture.guarantee.sub': 'Free articles, videos and PDFs every month. No registration required.',
   },
   es: {
-    'banner.text': '¡Nueva lección de español cada semana! Suscríbete y nunca te pierdas una clase.',
-    'banner.cta': 'Suscríbete ahora',
+    'banner.text': '¡Una lección de español nueva cada semana en YouTube! Suscríbete al canal para no perderte ningún vídeo.',
+    'banner.cta': 'Suscribirme en YouTube',
     'nav.home': 'Inicio', 'nav.videos': 'Vídeos', 'nav.pdf': 'PDF Gratis',
     'nav.dele': 'DELE', 'nav.culture': 'Cultura española', 'nav.games': 'Juegos', 'nav.subscribe': 'Ver Gratis',
     'search.placeholder': 'Buscar lecciones...',

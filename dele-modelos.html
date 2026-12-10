@@ -15,7 +15,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="description" content="Free DELE practice exams A1–C2 with audio, 2027 exam dates with registration deadlines, free interactive timed mock exams (B1 and B2), score calculator, word counter and oral timer.">
+  <meta name="description" content="Free DELE practice exams A1–C2 with audio, 2027 exam dates with registration deadlines, free interactive timed mock exams (A1 to C2), score calculator, word counter and oral timer.">
   <link rel="canonical" href="https://spanishmercedes.com/dele-modelos.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Spanish Lessons With Mercedes">
@@ -271,8 +271,7 @@
         <a href="dele.html" class="nav-item-trigger" data-i18n="nav.dele">DELE</a>
         <div class="nav-dropdown">
           <a href="dele-modelos.html"><span class="lang-en">Models, dates &amp; mock exams</span><span class="lang-es">Modelos, fechas y simulacros</span></a>
-          <a href="simulacro-dele-b1.html"><span class="lang-en">DELE B1 mock exam</span><span class="lang-es">Simulacro DELE B1</span></a>
-          <a href="simulacro-dele-b2.html"><span class="lang-en">DELE B2 mock exam</span><span class="lang-es">Simulacro DELE B2</span></a>
+          <a href="dele-modelos.html#modelos"><span class="lang-en">Interactive mock exams A1–C2</span><span class="lang-es">Simulacros interactivos A1–C2</span></a>
           <div class="nav-dropdown__divider"></div>
           <a href="dele.html#a1">DELE A1</a>
           <a href="dele.html#a2">DELE A2</a>
@@ -319,14 +318,13 @@
     <span class="lang-es">Modelos de examen DELE, <span class="hl">fechas 2027</span> y simulacros gratis</span>
   </h1>
   <p class="dm-hero__sub">
-    <span class="lang-en">Everything you need in one place: practice exams for every level with audio and answers, the official 2027 exam dates with registration deadlines, timed interactive mock exams (B1 and B2) and free tools to train like on exam day.</span>
-    <span class="lang-es">Todo en un solo sitio: exámenes de práctica de todos los niveles con audio y soluciones, las fechas oficiales de 2027 con su cierre de inscripción, simulacros interactivos cronometrados (B1 y B2) y herramientas gratuitas para entrenar como el día del examen.</span>
+    <span class="lang-en">Everything you need in one place: practice exams for every level with audio and answers, the official 2027 exam dates with registration deadlines, timed interactive mock exams for every level (A1 to C2) and free tools to train like on exam day.</span>
+    <span class="lang-es">Todo en un solo sitio: exámenes de práctica de todos los niveles con audio y soluciones, las fechas oficiales de 2027 con su cierre de inscripción, simulacros interactivos cronometrados de todos los niveles (de A1 a C2) y herramientas gratuitas para entrenar como el día del examen.</span>
   </p>
   <div class="dm-jump">
     <a href="#convocatorias"><span class="lang-en">📅 2027 dates</span><span class="lang-es">📅 Convocatorias 2027</span></a>
     <a href="#modelos"><span class="lang-en">📄 Exam models</span><span class="lang-es">📄 Modelos de examen</span></a>
-    <a href="simulacro-dele-b1.html" class="alt"><span class="lang-en">⏱ Free B1 mock exam</span><span class="lang-es">⏱ Simulacro B1 gratis</span></a>
-    <a href="simulacro-dele-b2.html" class="alt"><span class="lang-en">⏱ Free B2 mock exam</span><span class="lang-es">⏱ Simulacro B2 gratis</span></a>
+    <a href="#modelos" class="alt"><span class="lang-en">⏱ Free mock exams A1–C2</span><span class="lang-es">⏱ Simulacros gratis A1–C2</span></a>
     <a href="#herramientas"><span class="lang-en">🧰 Tools</span><span class="lang-es">🧰 Herramientas</span></a>
     <a href="#preguntas"><span class="lang-en">❓ FAQ</span><span class="lang-es">❓ Preguntas frecuentes</span></a>
   </div>
@@ -560,7 +558,7 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=12"></script>
+<script src="i18n.js?v=13"></script>
 <script>
 /* ═════════════════════════════════════════════════════════════
    DATOS — revisar cada año.
@@ -611,12 +609,12 @@ const NIVELES = {
 };
 
 const PRACTICA = {
-  A1:{pdf:'DESCARGABLES_PDF/DELE_A1/EXAMEN_PRACTICA_DELE_A1.pdf', audio:'DESCARGABLES_PDF/DELE_A1/A1_PRUEBA_2_COMPRENSION_AUDITIVA.mp3'},
-  A2:{pdf:'DESCARGABLES_PDF/DELE_A2/EXAMEN_PRACTICA_DELE_A2.pdf', audio:'DESCARGABLES_PDF/DELE_A2/A2_PRUEBA_2_COMPRENSION_AUDITIVA.mp3'},
+  A1:{pdf:'DESCARGABLES_PDF/DELE_A1/EXAMEN_PRACTICA_DELE_A1.pdf', audio:'DESCARGABLES_PDF/DELE_A1/A1_PRUEBA_2_COMPRENSION_AUDITIVA.mp3', sim:'simulacro-dele-a1.html'},
+  A2:{pdf:'DESCARGABLES_PDF/DELE_A2/EXAMEN_PRACTICA_DELE_A2.pdf', audio:'DESCARGABLES_PDF/DELE_A2/A2_PRUEBA_2_COMPRENSION_AUDITIVA.mp3', sim:'simulacro-dele-a2.html'},
   B1:{pdf:'DESCARGABLES_PDF/DELE_B1/EXAMEN_PRACTICA_DELE_B1.pdf?v=2', audio:'audio-dele-b1.html', audioIsPage:true, sim:'simulacro-dele-b1.html'},
   B2:{pdf:'DESCARGABLES_PDF/DELE_B2/EXAMEN_PRACTICA_DELE_B2.pdf?v=2', audio:'DESCARGABLES_PDF/DELE_B2/B2_PRUEBA_2_COMPRENSION_AUDITIVA.mp3', sim:'simulacro-dele-b2.html'},
-  C1:{pdf:'DESCARGABLES_PDF/DELE_C1/EXAMEN_PRACTICA_DELE_C1.pdf', audio:'audio-dele-c1.html', audioIsPage:true},
-  C2:{pdf:'DESCARGABLES_PDF/DELE_C2/EXAMEN_PRACTICA_DELE_C2.pdf', audio:'DESCARGABLES_PDF/DELE_C2/C2_PRUEBA_1_COMPRENSION_AUDITIVA.mp3'},
+  C1:{pdf:'DESCARGABLES_PDF/DELE_C1/EXAMEN_PRACTICA_DELE_C1.pdf', audio:'audio-dele-c1.html', audioIsPage:true, sim:'simulacro-dele-c1.html'},
+  C2:{pdf:'DESCARGABLES_PDF/DELE_C2/EXAMEN_PRACTICA_DELE_C2.pdf', audio:'DESCARGABLES_PDF/DELE_C2/C2_PRUEBA_1_COMPRENSION_AUDITIVA.mp3', sim:'simulacro-dele-c2.html'},
 };
 
 /* ── helpers ── */
@@ -902,7 +900,7 @@ document.addEventListener('DOMContentLoaded', () => { fillWcSel(); document.getE
     dropdown.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => dropdown.classList.remove('active'), 100); });
   });
 </script>
-<script src="search.js?v=61"></script>
+<script src="search.js?v=62"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>
