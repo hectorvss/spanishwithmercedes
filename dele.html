@@ -328,7 +328,19 @@
     .dh-s i { font-style:normal; font-weight:900; color:var(--lv); }
     .dh-s.A { --lv:#1A9E87; } .dh-s.B { --lv:#D4920A; } .dh-s.C { --lv:#C8102E; }
     .dh-more { display:inline-flex; margin-top:14px; font-weight:800; font-size:14px; color:#121117; }
-    .dh-closed #dele-info { display:none; }
+    .dh-closed #dele-info, .dh-closed #dele-info ~ .join-section, .dh-closed #dele-info ~ div { display:none; }
+    /* cabecera aún más compacta para que las tarjetas se vean enteras */
+    .dele-hero { padding:18px 96px 16px; }
+    .dele-hero__cervantes { padding:4px 12px; font-size:9.5px; letter-spacing:1.6px; margin-bottom:6px; }
+    .dele-hero__title { font-size:44px; line-height:50px; margin-bottom:4px; }
+    .dele-hero__sub { font-size:14.5px; line-height:1.45; max-width:1100px; }
+    .dh { padding-top:20px; }
+    .dh-cards { gap:16px; }
+    .dh-card { padding:18px 20px 16px; row-gap:8px; grid-template-columns:44px 1fr; }
+    .dh-card__ico { width:44px; height:44px; font-size:21px; border-radius:13px; }
+    .dh-card__t { font-size:19px; }
+    .dh-card__d { font-size:13px; line-height:1.45; }
+    .dh-card__go b { padding:7px 12px; font-size:13px; }
     #dele-info { scroll-margin-top:80px; }
     @media (max-width: 900px) { .dh { padding:24px 24px 6px; } .dh-cards, .dh-sims { grid-template-columns:1fr; gap:12px; } }
     @media (max-width: 768px) {
