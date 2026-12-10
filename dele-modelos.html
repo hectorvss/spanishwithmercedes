@@ -209,7 +209,21 @@
     .dm-cta .dm-btn { display:inline-flex; padding:16px 32px; border-radius:40px; font-size:15px; }
     .dm-disclaimer { max-width:1280px; margin:0 auto; padding:24px 80px 40px; font-size:12px; color:var(--muted); line-height:1.6; }
 
+    /* ── SIMULACROS ── */
+    .dm-sims { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .dm-sim { scroll-margin-top:90px; position:relative; display:flex; align-items:center; gap:18px; text-decoration:none; color:#fff; background:linear-gradient(135deg, var(--ink) 0%, #26242F 100%); border-radius:22px; padding:22px 22px 22px 20px; overflow:hidden; transition:transform .25s, box-shadow .25s; }
+    .dm-sim::after { content:''; position:absolute; right:-50px; top:-70px; width:190px; height:190px; border-radius:50%; background:radial-gradient(circle, var(--lv), transparent 68%); opacity:.5; transition:opacity .25s; }
+    .dm-sim:hover { transform:translateY(-5px); box-shadow:0 26px 44px -24px rgba(18,17,23,.7); }
+    .dm-sim:hover::after { opacity:.8; }
+    .dm-sim__badge { position:relative; z-index:1; width:60px; height:60px; border-radius:17px; background:var(--lv); color:#fff; font-family:'Noto Sans',sans-serif; font-weight:900; font-size:24px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 10px 24px -8px var(--lv); }
+    .dm-sim__txt { position:relative; z-index:1; flex:1; min-width:0; }
+    .dm-sim__name { font-weight:900; font-size:18px; line-height:1.2; }
+    .dm-sim__meta { font-size:12.5px; color:rgba(255,255,255,.65); margin-top:4px; line-height:1.4; }
+    .dm-sim__go { position:relative; z-index:1; flex-shrink:0; background:linear-gradient(135deg, var(--gold), var(--gold2)); color:var(--ink); font-weight:900; font-size:13.5px; padding:10px 14px; border-radius:12px; white-space:nowrap; }
+    .dm-simfeat { display:flex; flex-wrap:wrap; gap:10px 22px; margin:-14px 0 30px; font-size:14px; font-weight:700; color:var(--ink); }
+    .dm-simfeat span { display:inline-flex; align-items:center; gap:7px; }
     @media (max-width: 1000px) {
+      .dm-sims { grid-template-columns:repeat(2,1fr); }
       .dm-levels { grid-template-columns:repeat(2,1fr); }
       .dm-tools { grid-template-columns:1fr; }
       .dm-hero__bg { font-size:200px; }
@@ -228,6 +242,9 @@
       .dm-count__card { padding:24px 20px; }
       .dm-count__digit b { font-size:26px; }
       .dm-levels { grid-template-columns:1fr; }
+      .dm-sims { grid-template-columns:1fr; }
+      .dm-sim { padding:18px 16px; gap:14px; }
+      .dm-sim__badge { width:52px; height:52px; font-size:21px; }
       .dm-check { grid-template-columns:1fr; }
       .dm-cta { padding:56px 20px; }
       .dm-disclaimer { padding:20px; }
@@ -271,7 +288,7 @@
         <a href="dele.html" class="nav-item-trigger" data-i18n="nav.dele">DELE</a>
         <div class="nav-dropdown">
           <a href="dele-modelos.html"><span class="lang-en">Models, dates &amp; mock exams</span><span class="lang-es">Modelos, fechas y simulacros</span></a>
-          <a href="dele-modelos.html#modelos"><span class="lang-en">Interactive mock exams A1–C2</span><span class="lang-es">Simulacros interactivos A1–C2</span></a>
+          <a href="dele-modelos.html#simulacros"><span class="lang-en">Interactive mock exams A1–C2</span><span class="lang-es">Simulacros interactivos A1–C2</span></a>
           <div class="nav-dropdown__divider"></div>
           <a href="dele.html#a1">DELE A1</a>
           <a href="dele.html#a2">DELE A2</a>
@@ -322,9 +339,9 @@
     <span class="lang-es">Todo en un solo sitio: exámenes de práctica de todos los niveles con audio y soluciones, las fechas oficiales de 2027 con su cierre de inscripción, simulacros interactivos cronometrados de todos los niveles (de A1 a C2) y herramientas gratuitas para entrenar como el día del examen.</span>
   </p>
   <div class="dm-jump">
+    <a href="#simulacros" class="alt"><span class="lang-en">⏱ Free mock exams A1–C2</span><span class="lang-es">⏱ Simulacros gratis A1–C2</span></a>
+    <a href="#modelos"><span class="lang-en">📋 Exam structure</span><span class="lang-es">📋 Estructura del examen</span></a>
     <a href="#convocatorias"><span class="lang-en">📅 2027 dates</span><span class="lang-es">📅 Convocatorias 2027</span></a>
-    <a href="#modelos"><span class="lang-en">📄 Exam models</span><span class="lang-es">📄 Modelos de examen</span></a>
-    <a href="#modelos" class="alt"><span class="lang-en">⏱ Free mock exams A1–C2</span><span class="lang-es">⏱ Simulacros gratis A1–C2</span></a>
     <a href="#herramientas"><span class="lang-en">🧰 Tools</span><span class="lang-es">🧰 Herramientas</span></a>
     <a href="#preguntas"><span class="lang-en">❓ FAQ</span><span class="lang-es">❓ Preguntas frecuentes</span></a>
   </div>
@@ -334,6 +351,23 @@
     <div><b>4</b><span class="lang-en">free tools</span><span class="lang-es">herramientas gratis</span></div>
     <div><b>0 €</b><span class="lang-en">no sign-up, no payment</span><span class="lang-es">sin registro ni pagos</span></div>
   </div>
+</section>
+
+<!-- ── SIMULACROS ─────────────────────────── -->
+<section class="dm-section" id="simulacros">
+  <div class="dm-eyebrow"><span class="lang-en">Free interactive mock exams</span><span class="lang-es">Simulacros interactivos gratis</span></div>
+  <h2 class="dm-h2"><span class="lang-en">Take a DELE mock exam now</span><span class="lang-es">Haz ahora un simulacro del DELE</span></h2>
+  <p class="dm-lead">
+    <span class="lang-en">Choose your level and do the whole exam on screen, like on the real day: reading, listening with audio, writing and speaking, each test with its own timer.</span>
+    <span class="lang-es">Elige tu nivel y haz el examen completo en pantalla, como el día real: lectura, audición con audio, escritura y oral, cada prueba con su cronómetro.</span>
+  </p>
+  <div class="dm-simfeat">
+    <span>⏱ <span class="lang-en">Official times</span><span class="lang-es">Tiempos oficiales</span></span>
+    <span>✅ <span class="lang-en">Reading and listening marked automatically</span><span class="lang-es">Lectura y audición corregidas al momento</span></span>
+    <span>✍️ <span class="lang-en">Model answers for writing</span><span class="lang-es">Modelos de respuesta para la escritura</span></span>
+    <span>🆓 <span class="lang-en">Free, no sign-up</span><span class="lang-es">Gratis y sin registro</span></span>
+  </div>
+  <div class="dm-sims" id="simCards"></div>
 </section>
 
 <!-- ── CONVOCATORIAS ─────────────────────────── -->
@@ -390,8 +424,8 @@
 <!-- ── MODELOS ─────────────────────────────── -->
 <section class="dm-section--soft" id="modelos">
   <div class="dm-inner dm-section">
-    <div class="dm-eyebrow"><span class="lang-en">Exam models by level</span><span class="lang-es">Modelos de examen por nivel</span></div>
-    <h2 class="dm-h2"><span class="lang-en">What each exam looks like, and how to practise it</span><span class="lang-es">Cómo es cada examen y cómo practicarlo</span></h2>
+    <div class="dm-eyebrow"><span class="lang-en">Exam structure by level</span><span class="lang-es">Estructura del examen por nivel</span></div>
+    <h2 class="dm-h2"><span class="lang-en">What each exam looks like</span><span class="lang-es">Cómo es cada examen</span></h2>
     <p class="dm-lead">
       <span class="lang-en">Each card shows the official structure of the exam (tests, time and number of tasks) and the minimum you need to pass. Below, download my full practice exam for that level, with the listening audio and the answers.</span>
       <span class="lang-es">Cada tarjeta muestra la estructura oficial del examen (pruebas, tiempo y número de tareas) y lo mínimo que necesitas para aprobar. Debajo, descarga mi examen de práctica completo de ese nivel, con el audio de la comprensión auditiva y las soluciones.</span>
@@ -692,6 +726,16 @@ document.querySelectorAll('#levelPick button').forEach(b => b.addEventListener('
   b.classList.add('active'); selLevel = b.dataset.level; renderCal(); renderCountdown();
 }));
 renderCal(); renderCountdown(); setInterval(renderCountdown, 1000);
+
+/* ── TARJETAS DE SIMULACRO ── */
+document.getElementById('simCards').innerHTML = Object.entries(NIVELES).filter(([lvl]) => PRACTICA[lvl].sim).map(([lvl, n]) => {
+  const total = n.pruebas.reduce((a, x) => a + x.min + (x.prep || 0), 0);
+  return `<a class="dm-sim c-${lvl[0]} reveal" href="${PRACTICA[lvl].sim}" id="simulacro-${lvl.toLowerCase()}">
+    <div class="dm-sim__badge">${lvl}</div>
+    <div class="dm-sim__txt"><div class="dm-sim__name">${L('Simulacro','Mock exam')} DELE ${lvl}</div>
+      <div class="dm-sim__meta">${L(n.name.es, n.name.en)} · ${n.pruebas.length} ${L('pruebas','tests')} · ≈ ${Math.floor(total / 60)} h ${String(total % 60).padStart(2, '0')} min</div></div>
+    <div class="dm-sim__go">${L('Empezar','Start')} →</div></a>`;
+}).join('');
 
 /* ── TARJETAS DE NIVEL ── */
 function passText(lvl){
