@@ -299,6 +299,45 @@
     .tip__text { font-size: 15px; line-height: 24px; color: #4D4C5C; }
     .tip__text strong { color: #121117; display: block; margin-bottom: 4px; }
   </style>
+  <style>
+    /* ── PORTADA DELE: 3 tarjetas que abren cada parte ── */
+    .dele-hero { padding:30px 96px 26px; }
+    .dele-hero__title { font-size:58px; line-height:66px; margin-bottom:8px; }
+    .dele-hero__sub { font-size:16.5px; max-width:980px; line-height:1.5; }
+    .dh { max-width:1280px; margin:0 auto; padding:30px 96px 10px; }
+    .dh-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .dh-card { --c:#D4920A; position:relative; overflow:hidden; isolation:isolate; text-align:left; font:inherit; cursor:pointer; border:0; border-radius:22px; padding:22px 22px 20px; background:linear-gradient(135deg,#121117 0%,#26242F 100%); color:#fff; text-decoration:none; display:grid; grid-template-columns:50px 1fr; column-gap:14px; row-gap:10px; align-content:start; transition:transform .25s, box-shadow .25s; }
+    .dh-card::after { content:''; position:absolute; right:-60px; top:-70px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle, var(--c), transparent 68%); opacity:.55; z-index:-1; transition:opacity .25s; }
+    .dh-card:hover { transform:translateY(-5px); box-shadow:0 26px 44px -24px rgba(18,17,23,.7); }
+    .dh-card:hover::after, .dh-card.on::after { opacity:.9; }
+    .dh-card.on { box-shadow:0 0 0 3px var(--c), 0 26px 44px -24px rgba(18,17,23,.7); }
+    .dh-card__ico { width:50px; height:50px; border-radius:15px; background:var(--c); display:flex; align-items:center; justify-content:center; font-size:24px; box-shadow:0 10px 24px -8px var(--c); }
+    .dh-card__t { font-family:'Noto Sans',sans-serif; font-weight:900; font-size:21px; line-height:1.2; align-self:center; }
+    .dh-card__d { grid-column:1 / -1; font-size:13.5px; line-height:1.5; color:rgba(255,255,255,.72); }
+    .dh-card__go { grid-column:1 / -1; display:flex; justify-content:flex-end; }
+    .dh-card__go b { background:var(--c); color:#fff; border-radius:10px; padding:8px 14px; font-size:13.5px; font-weight:800; }
+    .dh-card--m { --c:#D4920A; } .dh-card--m .dh-card__go b { color:#121117; } .dh-card--q { --c:#1A9E87; } .dh-card--s { --c:#C8102E; }
+    .dh-sim { margin-top:26px; scroll-margin-top:90px; }
+    .dh-sim h2 { font-family:'Noto Sans',sans-serif; font-weight:800; font-size:26px; color:#121117; margin-bottom:6px; }
+    .dh-sim p { font-size:15px; color:#4D4C5C; line-height:1.6; margin-bottom:16px; max-width:820px; }
+    .dh-sims { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .dh-s { --lv:#1A9E87; display:flex; align-items:center; gap:14px; text-decoration:none; color:#121117; background:#fff; border:1.5px solid #E4E4EC; border-radius:16px; padding:14px 16px; transition:border-color .2s, transform .2s, box-shadow .2s; }
+    .dh-s:hover { border-color:var(--lv); transform:translateY(-3px); box-shadow:0 18px 34px -24px rgba(18,17,23,.5); }
+    .dh-s b { width:48px; height:48px; border-radius:14px; background:var(--lv); color:#fff; font-family:'Noto Sans',sans-serif; font-weight:900; font-size:19px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .dh-s span { flex:1; font-weight:800; font-size:15px; line-height:1.3; } .dh-s small { display:block; font-weight:600; font-size:12.5px; color:#4D4C5C; }
+    .dh-s i { font-style:normal; font-weight:900; color:var(--lv); }
+    .dh-s.A { --lv:#1A9E87; } .dh-s.B { --lv:#D4920A; } .dh-s.C { --lv:#C8102E; }
+    .dh-more { display:inline-flex; margin-top:14px; font-weight:800; font-size:14px; color:#121117; }
+    .dh-closed #dele-info { display:none; }
+    #dele-info { scroll-margin-top:80px; }
+    @media (max-width: 900px) { .dh { padding:24px 24px 6px; } .dh-cards, .dh-sims { grid-template-columns:1fr; gap:12px; } }
+    @media (max-width: 768px) {
+      .dele-hero { padding:20px 20px 18px; } .dele-hero__title { font-size:36px; line-height:42px; } .dele-hero__sub { font-size:14.5px; }
+      .dh { padding:18px 16px 4px; }
+      .dh-card { padding:16px; border-radius:18px; grid-template-columns:44px 1fr; row-gap:8px; }
+      .dh-card__ico { width:44px; height:44px; font-size:21px; } .dh-card__t { font-size:18px; } .dh-card__d { font-size:13px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -431,36 +470,44 @@
   </p>
 </div>
 
-<!-- ── PROMO: MODELOS, FECHAS Y SIMULACROS ─────── -->
-<a href="dele-modelos.html" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#121117;color:#fff;text-decoration:none;padding:22px 96px;background-image:radial-gradient(circle at 92% 0%, rgba(212,146,10,.45), transparent 40%),radial-gradient(circle at 0% 120%, rgba(26,158,135,.35), transparent 35%);">
-  <span style="font-family:'Noto Sans',sans-serif;font-size:19px;font-weight:800;line-height:1.4">
-    <span class="lang-en">🆕 2027 exam dates, practice exams for every level and <span style="color:#F2B53A">free interactive mock exams from A1 to C2</span></span>
-    <span class="lang-es">🆕 Fechas 2027, exámenes de práctica de todos los niveles y <span style="color:#F2B53A">simulacros interactivos gratis de A1 a C2</span></span>
-  </span>
-  <span style="background:linear-gradient(135deg,#D4920A,#F2B53A);color:#121117;font-weight:800;font-size:14px;padding:11px 22px;border-radius:30px;white-space:nowrap">
-    <span class="lang-en">Take a look →</span><span class="lang-es">Échale un vistazo →</span>
-  </span>
-</a>
-
-<!-- ── DELE STATS ─────────────────────────────── -->
-<div class="dele-stats">
-  <div class="dele-stats__stat">
-    <div class="dele-stats__stat-num">6</div>
-    <div class="dele-stats__stat-label"><span class="lang-en">Levels</span><span class="lang-es">Niveles</span></div>
+<!-- ── PORTADA: 3 TARJETAS ─────────────────────── -->
+<div class="dh" id="dele-hub">
+  <div class="dh-cards">
+    <a class="dh-card dh-card--m" href="dele-modelos.html">
+      <div class="dh-card__ico">📅</div>
+      <div class="dh-card__t"><span class="lang-en">Models, dates and mock exams</span><span class="lang-es">Modelos, fechas y simulacros</span></div>
+      <div class="dh-card__d"><span class="lang-en">Practice exams for every level with audio and answers, the official 2027 exam dates and registration deadlines, and free tools.</span><span class="lang-es">Exámenes de práctica de todos los niveles con audio y soluciones, las convocatorias oficiales de 2027 con su plazo de inscripción y herramientas gratis.</span></div>
+      <div class="dh-card__go"><b><span class="lang-en">Open</span><span class="lang-es">Abrir</span> →</b></div>
+    </a>
+    <button type="button" class="dh-card dh-card--q" data-open="info">
+      <div class="dh-card__ico">🎓</div>
+      <div class="dh-card__t"><span class="lang-en">What are the DELE exams?</span><span class="lang-es">¿Qué son los exámenes DELE?</span></div>
+      <div class="dh-card__d"><span class="lang-en">What the DELE is and what it is for, its six levels and a guide to each exam, task by task, with Mercedes's tips.</span><span class="lang-es">Qué es el DELE y para qué sirve, sus seis niveles y una guía de cada examen, tarea por tarea, con los consejos de Mercedes.</span></div>
+      <div class="dh-card__go"><b><span class="lang-en">Read more</span><span class="lang-es">Ver información</span> ↓</b></div>
+    </button>
+    <button type="button" class="dh-card dh-card--s" data-open="sim">
+      <div class="dh-card__ico">⏱</div>
+      <div class="dh-card__t"><span class="lang-en">Interactive mock exams</span><span class="lang-es">Simulacros interactivos</span></div>
+      <div class="dh-card__d"><span class="lang-en">Take the whole exam on screen, with the official times and automatic marking for reading and listening. From A1 to C2, free.</span><span class="lang-es">Haz el examen completo en pantalla, con los tiempos oficiales y la lectura y la audición corregidas al momento. De A1 a C2, gratis.</span></div>
+      <div class="dh-card__go"><b><span class="lang-en">Choose your level</span><span class="lang-es">Elegir nivel</span> ↓</b></div>
+    </button>
   </div>
-  <div class="dele-stats__stat">
-    <div class="dele-stats__stat-num">+100</div>
-    <div class="dele-stats__stat-label"><span class="lang-en">Countries</span><span class="lang-es">Países</span></div>
-  </div>
-  <div class="dele-stats__stat">
-    <div class="dele-stats__stat-num">∞</div>
-    <div class="dele-stats__stat-label"><span class="lang-en">Validity</span><span class="lang-es">Validez</span></div>
-  </div>
-  <div class="dele-stats__stat">
-    <div class="dele-stats__stat-num">1988</div>
-    <div class="dele-stats__stat-label"><span class="lang-en">Since</span><span class="lang-es">Desde</span></div>
+  <div class="dh-sim" id="dh-sim" hidden>
+    <h2><span class="lang-en">Choose your level and start</span><span class="lang-es">Elige tu nivel y empieza</span></h2>
+    <p><span class="lang-en">Each mock exam has all the tests of the real exam, each one with its timer. Reading and listening are marked automatically; for writing and speaking you get model answers and a guided self-assessment.</span><span class="lang-es">Cada simulacro tiene todas las pruebas del examen real, cada una con su cronómetro. La lectura y la audición se corrigen solas; en la escritura y la expresión oral tienes respuestas modelo y una autoevaluación guiada.</span></p>
+    <div class="dh-sims">
+      <a class="dh-s A" href="simulacro-dele-a1.html"><b>A1</b><span><span class="lang-en">DELE A1 mock exam</span><span class="lang-es">Simulacro DELE A1</span><small><span class="lang-en">Breakthrough · 4 tests</span><span class="lang-es">Acceso · 4 pruebas</span></small></span><i>→</i></a>
+      <a class="dh-s A" href="simulacro-dele-a2.html"><b>A2</b><span><span class="lang-en">DELE A2 mock exam</span><span class="lang-es">Simulacro DELE A2</span><small><span class="lang-en">Waystage · 4 tests</span><span class="lang-es">Plataforma · 4 pruebas</span></small></span><i>→</i></a>
+      <a class="dh-s B" href="simulacro-dele-b1.html"><b>B1</b><span><span class="lang-en">DELE B1 mock exam</span><span class="lang-es">Simulacro DELE B1</span><small><span class="lang-en">Threshold · 4 tests</span><span class="lang-es">Umbral · 4 pruebas</span></small></span><i>→</i></a>
+      <a class="dh-s B" href="simulacro-dele-b2.html"><b>B2</b><span><span class="lang-en">DELE B2 mock exam</span><span class="lang-es">Simulacro DELE B2</span><small><span class="lang-en">Vantage · 4 tests</span><span class="lang-es">Avanzado · 4 pruebas</span></small></span><i>→</i></a>
+      <a class="dh-s C" href="simulacro-dele-c1.html"><b>C1</b><span><span class="lang-en">DELE C1 mock exam</span><span class="lang-es">Simulacro DELE C1</span><small><span class="lang-en">Effective operational proficiency · 4 tests</span><span class="lang-es">Dominio operativo eficaz · 4 pruebas</span></small></span><i>→</i></a>
+      <a class="dh-s C" href="simulacro-dele-c2.html"><b>C2</b><span><span class="lang-en">DELE C2 mock exam</span><span class="lang-es">Simulacro DELE C2</span><small><span class="lang-en">Mastery · 3 tests</span><span class="lang-es">Maestría · 3 pruebas</span></small></span><i>→</i></a>
+    </div>
   </div>
 </div>
+<script>if (!location.hash || location.hash === '#dele-hub') document.documentElement.classList.add('dh-closed');</script>
+
+<div id="dele-info">
 
 <!-- ── QUÉ ES EL DELE ─────────────────────────── -->
 <div class="dele-intro">
@@ -1913,6 +1960,51 @@
 
   </div>
 </div>
+
+</div><!-- /dele-info -->
+
+<script>
+/* Portada DELE: las tarjetas abren la información o los simulacros */
+(function () {
+  var info = document.getElementById('dele-info'), sim = document.getElementById('dh-sim');
+  var cards = document.querySelectorAll('.dh-card[data-open]');
+  var mark = function () {
+    cards.forEach(function (c) {
+      c.classList.toggle('on', c.dataset.open === 'info' ? !document.documentElement.classList.contains('dh-closed') : !sim.hidden);
+    });
+  };
+  cards.forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (c.dataset.open === 'sim') {
+        sim.hidden = !sim.hidden; mark();
+        if (!sim.hidden) sim.scrollIntoView({ behavior:'smooth', block:'start' });
+      } else {
+        var opening = document.documentElement.classList.contains('dh-closed');
+        document.documentElement.classList.toggle('dh-closed', !opening); mark();
+        if (opening) info.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
+    });
+  });
+  // Enlaces internos a una parte de la información (p. ej. #b1): abrirla antes de ir
+  var openTo = function (h) {
+    var t = h && document.getElementById(h.slice(1));
+    if (!t || !info.contains(t)) return;
+    document.documentElement.classList.remove('dh-closed'); mark();
+    setTimeout(function () { t.scrollIntoView({ block:'start' }); }, 30);
+  };
+  window.addEventListener('hashchange', function () { openTo(location.hash); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"], a[href^="dele.html#"]'); if (!a) return;
+    var h = a.getAttribute('href').replace('dele.html', '');
+    if (h.length > 1 && h === location.hash) openTo(h);
+  });
+  mark();
+  if (location.hash) {
+    var go = function () { openTo(location.hash); };
+    if (document.readyState === 'complete') setTimeout(go, 60); else window.addEventListener('load', function () { setTimeout(go, 60); });
+  }
+})();
+</script>
 
 <!-- ── FOOTER ─────────────────────────────────── -->
 <footer class="footer">
