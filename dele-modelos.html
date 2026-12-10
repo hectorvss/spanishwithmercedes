@@ -904,12 +904,17 @@ const QUIZ = [
 document.getElementById('levelQuiz').innerHTML = QUIZ.map((q, i) => `<label><input type="checkbox" data-i="${i}"> <span>${L(q.es, q.en)}</span></label>`).join('');
 function levelResult(){
   const checked = [...document.querySelectorAll('#levelQuiz input')].map(i => i.checked);
-  let lvl = null; for (let i = 0; i < checked.length; i++) { if (checked[i]) lvl = QUIZ[i].lvl; else break; }
+  const top = checked.lastIndexOf(true);
   const out = document.getElementById('levelResult');
-  if (!checked.some(Boolean)) { out.innerHTML = L('Marca las frases que te describen.','Tick the sentences that describe you.'); return; }
-  if (!lvl) { out.innerHTML = L('Empieza por el <b>DELE A1</b>: marca primero lo más sencillo.','Start with the <b>DELE A1</b>: tick the easiest items first.'); return; }
-  out.innerHTML = L(`Te recomiendo el <b>DELE ${lvl}</b>. Compruébalo con el examen de práctica de ese nivel: si superas el 60 % en todas las partes, adelante. <a href="#nivel-${lvl.toLowerCase()}">Ver el ${lvl} →</a>`,
-                    `I recommend the <b>DELE ${lvl}</b>. Check it with that level's practice exam: if you score over 60% in every part, go for it. <a href="#nivel-${lvl.toLowerCase()}">See ${lvl} →</a>`);
+  if (top < 0) { out.innerHTML = L('Marca las frases que te describen.','Tick the sentences that describe you.'); return; }
+  const lvl = QUIZ[top].lvl, l = lvl.toLowerCase();
+  const gaps = QUIZ.slice(0, top).filter((q, i) => !checked[i]).map(q => q.lvl);
+  let html = L(`Te recomiendo el <b>DELE ${lvl}</b>. Compruébalo con el examen de práctica o el simulacro de ese nivel: si superas el 60 % en todas las partes, adelante.`,
+               `I recommend the <b>DELE ${lvl}</b>. Check it with that level's practice exam or mock exam: if you score over 60% in every part, go for it.`);
+  if (gaps.length) html += '<br>' + L(`Ojo: no has marcado lo de ${gaps.join(', ')}. Si de verdad te cuesta, prueba antes el simulacro de ${gaps[0]} para ver dónde estás.`,
+                                      `Note: you did not tick ${gaps.join(', ')}. If you really find it hard, try the ${gaps[0]} mock exam first to see where you stand.`);
+  html += `<br><a href="simulacro-dele-${l}.html">${L('Hacer el simulacro ' + lvl + ' →','Take the ' + lvl + ' mock exam →')}</a> &nbsp; <a href="#nivel-${l}">${L('Ver el ' + lvl + ' →','See ' + lvl + ' →')}</a>`;
+  out.innerHTML = html;
 }
 document.querySelectorAll('#levelQuiz input').forEach(i => i.addEventListener('change', levelResult));
 levelResult();
