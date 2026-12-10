@@ -115,7 +115,7 @@
 
     /* ── TARJETAS DE NIVEL ── */
     .dm-levels { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-    .dm-level { position:relative; background:#fff; border:1px solid var(--line); border-radius:22px; overflow:hidden; display:flex; flex-direction:column; transition:transform .25s, box-shadow .25s, border-color .25s; }
+    .dm-level { scroll-margin-top:90px; position:relative; background:#fff; border:1px solid var(--line); border-radius:22px; overflow:hidden; display:flex; flex-direction:column; transition:transform .25s, box-shadow .25s, border-color .25s; }
     .dm-level:hover { transform:translateY(-6px); box-shadow:0 30px 50px -28px rgba(18,17,23,.45); border-color:transparent; }
     .dm-level__head { position:relative; padding:26px 24px 22px; display:flex; align-items:center; gap:16px; background:linear-gradient(135deg, var(--ink) 0%, #26242F 100%); color:#fff; overflow:hidden; }
     .dm-level__head::after { content:''; position:absolute; right:-40px; top:-60px; width:180px; height:180px; border-radius:50%; background:radial-gradient(circle, var(--lv), transparent 68%); opacity:.55; }
@@ -533,7 +533,7 @@
 
 <!-- ── CTA ─────────────────────────── -->
 <section class="dm-cta">
-  <h2><span class="lang-en">Prepare your DELE <span>with Mercedes</span></span><span class="lang-es">Prepara tu DELE <span>con Mercedes</span></span></h2>
+  <h2><span class="lang-en">Prepare your DELE</span><span class="lang-es">Prepara tu DELE</span></h2>
   <p><span class="lang-en">Free video lessons every week, downloadable guides and practice exams for every level.</span><span class="lang-es">Clases en vídeo gratis cada semana, guías descargables y exámenes de práctica de todos los niveles.</span></p>
   <a class="dm-btn dm-btn--primary" style="display:inline-flex;padding:15px 30px" href="https://www.youtube.com/@spanishwithmercedes" target="_blank" rel="noopener"><span class="lang-en">Watch the lessons on YouTube</span><span class="lang-es">Ver las clases en YouTube</span></a>
 </section>
@@ -878,6 +878,16 @@ function checkProgress(){
 document.querySelectorAll('.dm-section > .dm-h2, .dm-count, .dm-table-wrap, .dm-tool, .dm-faq details, .dm-escolar').forEach(el => el.classList.add('reveal'));
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.12 }) : null;
 document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io ? io.observe(el) : el.classList.add('in'); });
+/* enlaces del tipo dele-modelos.html#nivel-b2: las tarjetas se crean con JS, así que bajamos a mano */
+if (/^#nivel-(a1|a2|b1|b2|c1|c2)$/.test(location.hash)) {
+  const target = document.querySelector(location.hash);
+  if (target) {
+    target.classList.add('in');
+    const jump = () => target.scrollIntoView({ block:'start', behavior:'instant' });
+    jump();
+    window.addEventListener('load', () => setTimeout(jump, 60), { once:true });
+  }
+}
 document.getElementById('checkReset').addEventListener('click', () => { localStorage.removeItem(CK_KEY); renderCheck(); });
 renderCheck();
 

@@ -137,8 +137,9 @@
     /* ── LEVELS TABLE ── */
     .dele-levels-section {
       background: #F9F9FB;
-      padding: 64px 80px;
+      padding: 64px 40px;
     }
+    @media (max-width: 768px) { .dele-levels-section { padding: 44px 16px; } }
     .dele-levels-section__eyebrow {
       font-size: 11px; font-weight: 700; letter-spacing: 2px;
       text-transform: uppercase; color: #D4920A;
@@ -150,15 +151,34 @@
       text-align: center; color: #121117; margin-bottom: 40px;
     }
     .dele-levels-table {
-      display: grid; grid-template-columns: repeat(6, 1fr);
-      gap: 12px; max-width: 1280px; margin: 0 auto 40px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 18px; max-width: 1180px; margin: 0 auto 40px;
     }
+    .dele-levels-table .c-A { --lv:#1A9E87; --lvs:#E6F9F5; }
+    .dele-levels-table .c-B { --lv:#D4920A; --lvs:#FDF3DC; }
+    .dele-levels-table .c-C { --lv:#C8102E; --lvs:#FDECEA; }
+    .dele-level-col {
+      position: relative; background: #fff; border: 1px solid #E4E4EC; border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column; cursor: pointer; text-align: left;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .dele-level-col:hover, .dele-level-col:focus-visible { transform: translateY(-5px); box-shadow: 0 28px 48px -28px rgba(18,17,23,.45); border-color: transparent; outline: none; }
+    .dele-level-col.is-open { border-color: var(--lv); box-shadow: 0 0 0 2px var(--lv), 0 28px 48px -30px rgba(18,17,23,.4); }
+    .dlc__head { position: relative; display: flex; align-items: center; gap: 14px; padding: 22px 22px 20px; background: linear-gradient(135deg, #121117 0%, #26242F 100%); color: #fff; overflow: hidden; }
+    .dlc__head::after { content: ''; position: absolute; right: -40px; top: -60px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, var(--lv), transparent 68%); opacity: .55; }
+    .dlc__badge { position: relative; z-index: 1; width: 56px; height: 56px; border-radius: 16px; background: var(--lv); color: #fff; font-family: 'Noto Sans', sans-serif; font-weight: 900; font-size: 23px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 10px 24px -8px var(--lv); }
+    .dlc__name { position: relative; z-index: 1; font-weight: 900; font-size: 18px; }
+    .dlc__tag { position: relative; z-index: 1; display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 800; background: #D4920A; color: #121117; border-radius: 20px; padding: 3px 10px; }
+    .dlc__desc { margin: 0; padding: 18px 22px 6px; font-size: 14.5px; line-height: 1.55; color: #4D4C5C; flex: 1; }
+    .dlc__meta { padding: 0 22px 16px; font-size: 12px; font-weight: 700; color: var(--lv); }
+    .dlc__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 14px 22px 18px; border-top: 1px solid #F0F0F5; }
+    .dlc__btn { font-size: 13px; font-weight: 800; color: #121117; background: var(--lvs); border-radius: 30px; padding: 8px 14px; transition: background .2s, color .2s; }
+    .dele-level-col:hover .dlc__btn, .dele-level-col.is-open .dlc__btn { background: var(--lv); color: #fff; }
+    .dlc__link { font-size: 12.5px; font-weight: 700; color: #6B6A7A; text-decoration: none; }
+    .dlc__link:hover { color: var(--lv); text-decoration: underline; }
+    @media (max-width: 960px) { .dele-levels-table { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .dele-levels-table { grid-template-columns: 1fr; gap: 14px; } .dlc__desc { padding-top: 14px; } }
     @media (max-width: 768px) {
-      .dele-levels-table { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-      .dele-level-col { padding: 14px 10px; }
-      .dele-level-col__badge { font-size: 22px; }
-      .dele-level-col__desc { display: none; }
-      .dele-level-col div[style*="font-size:12px"] { display: none; }
       .dele-hero { padding: 36px 20px; }
       .dele-hero__title { font-size: 40px; line-height: 1.15; }
       .dele-hero__sub { font-size: 16px; }
@@ -170,43 +190,6 @@
       .b2-tareas-grid { grid-template-columns: 1fr !important; }
       .tips-list { grid-template-columns: 1fr !important; gap: 14px; }
     }
-    @media (max-width: 480px) {
-      .dele-levels-table { grid-template-columns: repeat(2, 1fr); }
-    }
-    .dele-level-col {
-      background: #fff; border-radius: 10px;
-      border: 1.5px solid #DCDCE5;
-      padding: 20px 14px; text-align: center;
-      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
-    }
-    .dele-level-col:hover {
-      box-shadow: 0 6px 24px rgba(0,0,0,0.09);
-      transform: translateY(-3px);
-    }
-    .dele-level-col--featured { border-color: #D4920A; }
-    .dele-level-col__badge {
-      font-family: 'Noto Sans', sans-serif;
-      font-size: 22px; font-weight: 900;
-      margin-bottom: 8px;
-    }
-    .dele-level-col__name {
-      font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.5px;
-      color: #9B9AAB; margin-bottom: 12px;
-    }
-    .dele-level-col__desc {
-      font-size: 12px; color: #6B6A7A; line-height: 1.5;
-    }
-    .dele-level-col__tag {
-      display: block; margin-top: 10px;
-      background: #F0F0F4; border-radius: 4px;
-      padding: 6px 8px; font-size: 10px; font-weight: 700;
-      color: #121117; letter-spacing: 0.3px; text-align: center;
-    }
-    .dele-level-col--featured .dele-level-col__tag {
-      background: #D4920A; color: #121117;
-    }
-
     /* ── PREPARE CTA ── */
     .dele-prepare-cta {
       background: #121117;
@@ -512,47 +495,59 @@
     <span class="lang-es">Seis niveles, un título para cada momento</span>
   </h2>
   <div class="dele-levels-table">
-    <div class="dele-level-col dele-level-col--featured" id="a1" onclick="toggleA1()" style="cursor:pointer;">
-      <div class="dele-level-col__badge" style="color:#6B6A7A;">A1</div>
-      <div class="dele-level-col__name"><span class="lang-en">Initial</span><span class="lang-es">Acceso</span></div>
-      <div class="dele-level-col__desc"><span class="lang-en">First words, basic survival communication</span><span class="lang-es">Primeras palabras, comunicación básica</span></div>
-      <span class="dele-level-col__tag" id="a1-toggle-label"><span class="lang-en">⭐ Beginner</span><span class="lang-es">⭐ Principiante</span></span>
-      <div style="margin-top:8px;font-size:12px;color:#9B9AAB;font-weight:500;"><span class="lang-en">👆 Click to explore exam contents</span><span class="lang-es">👆 Clica para ver los contenidos del examen</span></div>
+    <div class="dele-level-col c-A" id="a1" onclick="toggleA1()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleA1()}" role="button" tabindex="0" aria-controls="a1-detail">
+      <div class="dlc__head"><div class="dlc__badge">A1</div><div><div class="dlc__name"><span class="lang-en">Initial</span><span class="lang-es">Acceso</span></div><div class="dlc__tag"><span class="lang-en">Beginner</span><span class="lang-es">Principiante</span></div></div></div>
+      <p class="dlc__desc"><span class="lang-en">First words, basic survival communication</span><span class="lang-es">Primeras palabras, comunicación básica</span></p>
+      <div class="dlc__meta"><span class="lang-en">4 tests · pass mark 60 %</span><span class="lang-es">4 pruebas · aprobado con el 60 %</span></div>
+      <div class="dlc__foot">
+        <span class="dlc__btn" id="a1-toggle-label"><span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span></span>
+        <a class="dlc__link" href="dele-modelos.html#nivel-a1" onclick="event.stopPropagation()"><span class="lang-en">Official models &amp; dates →</span><span class="lang-es">Modelos oficiales y fechas →</span></a>
+      </div>
     </div>
-    <div class="dele-level-col dele-level-col--featured" id="a2" onclick="toggleA2()" style="cursor:pointer;">
-      <div class="dele-level-col__badge" style="color:#4D9DE0;">A2</div>
-      <div class="dele-level-col__name"><span class="lang-en">Platform</span><span class="lang-es">Plataforma</span></div>
-      <div class="dele-level-col__desc"><span class="lang-en">Everyday situations and familiar topics</span><span class="lang-es">Situaciones cotidianas y temas familiares</span></div>
-      <span class="dele-level-col__tag" id="a2-toggle-label"><span class="lang-en">⭐ Elementary</span><span class="lang-es">⭐ Elemental</span></span>
-      <div style="margin-top:8px;font-size:12px;color:#9B9AAB;font-weight:500;"><span class="lang-en">👆 Click to explore exam contents</span><span class="lang-es">👆 Clica para ver los contenidos del examen</span></div>
+    <div class="dele-level-col c-A" id="a2" onclick="toggleA2()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleA2()}" role="button" tabindex="0" aria-controls="a2-detail">
+      <div class="dlc__head"><div class="dlc__badge">A2</div><div><div class="dlc__name"><span class="lang-en">Platform</span><span class="lang-es">Plataforma</span></div><div class="dlc__tag"><span class="lang-en">Elementary</span><span class="lang-es">Elemental</span></div></div></div>
+      <p class="dlc__desc"><span class="lang-en">Everyday situations and familiar topics</span><span class="lang-es">Situaciones cotidianas y temas familiares</span></p>
+      <div class="dlc__meta"><span class="lang-en">4 tests · pass mark 60 %</span><span class="lang-es">4 pruebas · aprobado con el 60 %</span></div>
+      <div class="dlc__foot">
+        <span class="dlc__btn" id="a2-toggle-label"><span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span></span>
+        <a class="dlc__link" href="dele-modelos.html#nivel-a2" onclick="event.stopPropagation()"><span class="lang-en">Official models &amp; dates →</span><span class="lang-es">Modelos oficiales y fechas →</span></a>
+      </div>
     </div>
-    <div class="dele-level-col dele-level-col--featured" id="b1" onclick="toggleB1()" style="cursor:pointer;">
-      <div class="dele-level-col__badge" style="color:#3DDABE;">B1</div>
-      <div class="dele-level-col__name"><span class="lang-en">Threshold</span><span class="lang-es">Umbral</span></div>
-      <div class="dele-level-col__desc"><span class="lang-en">Independent communication in most situations</span><span class="lang-es">Comunicación independiente en la mayoría de situaciones</span></div>
-      <span class="dele-level-col__tag" id="b1-toggle-label"><span class="lang-en">⭐ Most popular</span><span class="lang-es">⭐ Más solicitado</span></span>
-      <div style="margin-top:8px;font-size:12px;color:#9B9AAB;font-weight:500;"><span class="lang-en">👆 Click to explore exam contents</span><span class="lang-es">👆 Clica para ver los contenidos del examen</span></div>
+    <div class="dele-level-col c-B" id="b1" onclick="toggleB1()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleB1()}" role="button" tabindex="0" aria-controls="b1-detail">
+      <div class="dlc__head"><div class="dlc__badge">B1</div><div><div class="dlc__name"><span class="lang-en">Threshold</span><span class="lang-es">Umbral</span></div><div class="dlc__tag"><span class="lang-en">Most popular</span><span class="lang-es">Más solicitado</span></div></div></div>
+      <p class="dlc__desc"><span class="lang-en">Independent communication in most situations</span><span class="lang-es">Comunicación independiente en la mayoría de situaciones</span></p>
+      <div class="dlc__meta"><span class="lang-en">4 tests · pass mark 60 %</span><span class="lang-es">4 pruebas · aprobado con el 60 %</span></div>
+      <div class="dlc__foot">
+        <span class="dlc__btn" id="b1-toggle-label"><span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span></span>
+        <a class="dlc__link" href="dele-modelos.html#nivel-b1" onclick="event.stopPropagation()"><span class="lang-en">Official models &amp; dates →</span><span class="lang-es">Modelos oficiales y fechas →</span></a>
+      </div>
     </div>
-    <div class="dele-level-col dele-level-col--featured" id="b2" onclick="toggleB2()" style="cursor:pointer;">
-      <div class="dele-level-col__badge" style="color:#D4920A;">B2</div>
-      <div class="dele-level-col__name"><span class="lang-en">Advanced</span><span class="lang-es">Avanzado</span></div>
-      <div class="dele-level-col__desc"><span class="lang-en">Complex topics, university access in Spain</span><span class="lang-es">Temas complejos, acceso a universidades en España</span></div>
-      <span class="dele-level-col__tag" id="b2-toggle-label"><span class="lang-en">⭐ Key level</span><span class="lang-es">⭐ Nivel clave</span></span>
-      <div style="margin-top:8px;font-size:12px;color:#9B9AAB;font-weight:500;"><span class="lang-en">👆 Click to explore exam contents</span><span class="lang-es">👆 Clica para ver los contenidos del examen</span></div>
+    <div class="dele-level-col c-B" id="b2" onclick="toggleB2()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleB2()}" role="button" tabindex="0" aria-controls="b2-detail">
+      <div class="dlc__head"><div class="dlc__badge">B2</div><div><div class="dlc__name"><span class="lang-en">Advanced</span><span class="lang-es">Avanzado</span></div><div class="dlc__tag"><span class="lang-en">Key level</span><span class="lang-es">Nivel clave</span></div></div></div>
+      <p class="dlc__desc"><span class="lang-en">Complex topics, university access in Spain</span><span class="lang-es">Temas complejos, acceso a universidades en España</span></p>
+      <div class="dlc__meta"><span class="lang-en">4 tests · pass mark 60 %</span><span class="lang-es">4 pruebas · aprobado con el 60 %</span></div>
+      <div class="dlc__foot">
+        <span class="dlc__btn" id="b2-toggle-label"><span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span></span>
+        <a class="dlc__link" href="dele-modelos.html#nivel-b2" onclick="event.stopPropagation()"><span class="lang-en">Official models &amp; dates →</span><span class="lang-es">Modelos oficiales y fechas →</span></a>
+      </div>
     </div>
-    <div class="dele-level-col dele-level-col--featured" id="c1" onclick="toggleC1()" style="cursor:pointer;">
-      <div class="dele-level-col__badge" style="color:#2885FD;">C1</div>
-      <div class="dele-level-col__name"><span class="lang-en">Domain</span><span class="lang-es">Dominio</span></div>
-      <div class="dele-level-col__desc"><span class="lang-en">Professional and academic high-level fluency</span><span class="lang-es">Fluidez profesional y académica de alto nivel</span></div>
-      <span class="dele-level-col__tag" id="c1-toggle-label"><span class="lang-en">⭐ Advanced</span><span class="lang-es">⭐ Avanzado</span></span>
-      <div style="margin-top:8px;font-size:12px;color:#9B9AAB;font-weight:500;"><span class="lang-en">👆 Click to explore exam contents</span><span class="lang-es">👆 Clica para ver los contenidos del examen</span></div>
+    <div class="dele-level-col c-C" id="c1" onclick="toggleC1()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleC1()}" role="button" tabindex="0" aria-controls="c1-detail">
+      <div class="dlc__head"><div class="dlc__badge">C1</div><div><div class="dlc__name"><span class="lang-en">Domain</span><span class="lang-es">Dominio</span></div><div class="dlc__tag"><span class="lang-en">Advanced</span><span class="lang-es">Avanzado</span></div></div></div>
+      <p class="dlc__desc"><span class="lang-en">Professional and academic high-level fluency</span><span class="lang-es">Fluidez profesional y académica de alto nivel</span></p>
+      <div class="dlc__meta"><span class="lang-en">4 tests · pass mark 60 %</span><span class="lang-es">4 pruebas · aprobado con el 60 %</span></div>
+      <div class="dlc__foot">
+        <span class="dlc__btn" id="c1-toggle-label"><span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span></span>
+        <a class="dlc__link" href="dele-modelos.html#nivel-c1" onclick="event.stopPropagation()"><span class="lang-en">Official models &amp; dates →</span><span class="lang-es">Modelos oficiales y fechas →</span></a>
+      </div>
     </div>
-    <div class="dele-level-col dele-level-col--featured" id="c2" onclick="toggleC2()" style="cursor:pointer;">
-      <div class="dele-level-col__badge" style="color:#C8102E;">C2</div>
-      <div class="dele-level-col__name"><span class="lang-en">Mastery</span><span class="lang-es">Maestría</span></div>
-      <div class="dele-level-col__desc"><span class="lang-en">Near-native command in all contexts</span><span class="lang-es">Dominio casi nativo en todos los contextos</span></div>
-      <span class="dele-level-col__tag" id="c2-toggle-label"><span class="lang-en">⭐ Expert</span><span class="lang-es">⭐ Experto</span></span>
-      <div style="margin-top:8px;font-size:12px;color:#9B9AAB;font-weight:500;"><span class="lang-en">👆 Click to explore exam contents</span><span class="lang-es">👆 Clica para ver los contenidos del examen</span></div>
+    <div class="dele-level-col c-C" id="c2" onclick="toggleC2()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleC2()}" role="button" tabindex="0" aria-controls="c2-detail">
+      <div class="dlc__head"><div class="dlc__badge">C2</div><div><div class="dlc__name"><span class="lang-en">Mastery</span><span class="lang-es">Maestría</span></div><div class="dlc__tag"><span class="lang-en">Expert</span><span class="lang-es">Experto</span></div></div></div>
+      <p class="dlc__desc"><span class="lang-en">Near-native command in all contexts</span><span class="lang-es">Dominio casi nativo en todos los contextos</span></p>
+      <div class="dlc__meta"><span class="lang-en">3 tests · pass mark 60 %</span><span class="lang-es">3 pruebas · aprobado con el 60 %</span></div>
+      <div class="dlc__foot">
+        <span class="dlc__btn" id="c2-toggle-label"><span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span></span>
+        <a class="dlc__link" href="dele-modelos.html#nivel-c2" onclick="event.stopPropagation()"><span class="lang-en">Official models &amp; dates →</span><span class="lang-es">Modelos oficiales y fechas →</span></a>
+      </div>
     </div>
   </div>
 </div>
@@ -1942,12 +1937,12 @@
 <script src="i18n.js?v=12"></script>
 <script>
 const LEVELS = [
-  { id: 'a1', defaultLabel: '<span class="lang-en">⭐ Beginner</span><span class="lang-es">⭐ Principiante</span>' },
-  { id: 'a2', defaultLabel: '<span class="lang-en">⭐ Elementary</span><span class="lang-es">⭐ Elemental</span>' },
-  { id: 'b1', defaultLabel: '<span class="lang-en">⭐ Most popular</span><span class="lang-es">⭐ Más solicitado</span>' },
-  { id: 'b2', defaultLabel: '<span class="lang-en">⭐ Key level</span><span class="lang-es">⭐ Nivel clave</span>' },
-  { id: 'c1', defaultLabel: '<span class="lang-en">⭐ Advanced</span><span class="lang-es">⭐ Avanzado</span>' },
-  { id: 'c2', defaultLabel: '<span class="lang-en">⭐ Expert</span><span class="lang-es">⭐ Experto</span>' },
+  { id: 'a1', defaultLabel: '<span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span>' },
+  { id: 'a2', defaultLabel: '<span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span>' },
+  { id: 'b1', defaultLabel: '<span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span>' },
+  { id: 'b2', defaultLabel: '<span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span>' },
+  { id: 'c1', defaultLabel: '<span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span>' },
+  { id: 'c2', defaultLabel: '<span class="lang-en">See exam guide ↓</span><span class="lang-es">Ver la guía del examen ↓</span>' },
 ];
 
 function closeAllDetails(except) {
@@ -1979,7 +1974,8 @@ function toggleLevel(id, defaultLabel, scrollTargetId) {
       detail.style.opacity = '1';
       detail.style.transform = 'translateY(0)';
     });
-    label.innerHTML = '⭐ <span class="lang-en">Close ↑</span><span class="lang-es">Cerrar ↑</span>';
+    label.innerHTML = '<span class="lang-en">Close guide ↑</span><span class="lang-es">Cerrar la guía ↑</span>';
+    document.querySelectorAll('.dele-level-col').forEach(c => c.classList.toggle('is-open', c.id === id));
     const scrollTarget = scrollTargetId ? document.getElementById(scrollTargetId) : detail;
     setTimeout(() => (scrollTarget || detail).scrollIntoView({ behavior: 'smooth', block: 'start' }), 380);
   } else {
@@ -1987,6 +1983,7 @@ function toggleLevel(id, defaultLabel, scrollTargetId) {
     detail.style.transform = 'translateY(-12px)';
     setTimeout(() => { detail.style.display = 'none'; }, 320);
     label.innerHTML = defaultLabel;
+    document.getElementById(id).classList.remove('is-open');
   }
 }
 
