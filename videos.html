@@ -235,6 +235,113 @@ function thumbErr(img,id){var s=img.getAttribute('data-step')||'0';
 
 <!-- ── VIDEO CONTENT ─────────────────────────── -->
 <div class="cards-section">
+  <!-- ── EXPLORADOR DE VÍDEOS (categoría › subcategoría › vídeos) ── -->
+  <style>
+    .stats { display:none; }
+    .inner-hero { padding:30px 96px 26px; }
+    .inner-hero__breadcrumb { margin-bottom:8px; }
+    .inner-hero__title { font-size:64px; line-height:72px; margin-bottom:8px; }
+    .inner-hero__desc { font-size:17px; line-height:26px; max-width:900px; }
+    .cards-section.vx-ready { padding-top:32px; }
+    .vx-ready > #featured, .vx-ready > .level-section { display:none !important; }
+    #vx { max-width:1280px; }
+    .vx-top { display:grid; grid-template-columns:repeat(3, 1fr) 1.05fr; gap:18px; align-items:stretch; }
+    .vx-cat { --c:#1A9E87; position:relative; overflow:hidden; isolation:isolate; text-align:left; font:inherit; cursor:pointer; border:0; border-radius:22px; padding:24px 22px 22px; background:linear-gradient(135deg, #121117 0%, #26242F 100%); color:#fff; display:flex; flex-direction:column; gap:10px; transition:transform .25s, box-shadow .25s; }
+    .vx-cat::after { content:''; position:absolute; right:-60px; top:-70px; width:210px; height:210px; border-radius:50%; background:radial-gradient(circle, var(--c), transparent 68%); opacity:.55; z-index:-1; transition:opacity .25s; }
+    .vx-cat:hover { transform:translateY(-5px); box-shadow:0 26px 44px -24px rgba(18,17,23,.7); }
+    .vx-cat:hover::after, .vx-cat.on::after { opacity:.9; }
+    .vx-cat.on { box-shadow:0 0 0 3px var(--c), 0 26px 44px -24px rgba(18,17,23,.7); }
+    .vx-cat__ico { width:52px; height:52px; border-radius:15px; background:var(--c); display:flex; align-items:center; justify-content:center; font-size:25px; box-shadow:0 10px 24px -8px var(--c); }
+    .vx-cat__t { font-family:'Noto Sans',sans-serif; font-weight:900; font-size:24px; line-height:1.15; }
+    .vx-cat__d { font-size:13.5px; line-height:1.5; color:rgba(255,255,255,.72); flex:1; }
+    .vx-cat__subs { display:flex; flex-wrap:wrap; gap:6px; }
+    .vx-cat__subs span { font-size:11.5px; font-weight:700; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.14); border-radius:20px; padding:3px 9px; }
+    .vx-cat__go { display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:14px; margin-top:4px; }
+    .vx-cat__go b { background:var(--c); color:#fff; border-radius:10px; padding:7px 12px; font-size:13px; }
+    .vx-cat { display:grid; grid-template-columns:44px 1fr; column-gap:12px; row-gap:8px; padding:18px 18px 16px; align-content:start; }
+    .vx-cat__ico { width:44px; height:44px; font-size:21px; border-radius:13px; }
+    .vx-cat__t { font-size:20px; align-self:center; }
+    .vx-cat__d, .vx-cat__subs, .vx-cat__go { grid-column:1 / -1; }
+    .vx-cat__d { font-size:13px; line-height:1.45; }
+    .vx-cat__go { margin-top:2px; align-self:end; }
+    .vx-new .video-card__thumb { aspect-ratio:16/8; }
+    .vx-new .video-card__body { padding:8px 14px 4px; }
+    .vx-new .video-card__tag { margin-bottom:4px; }
+    .vx-new .video-card__title { font-size:14.5px !important; line-height:20px !important; }
+    .vx-new .video-card__pdf-wrap { padding:4px 14px 12px; }
+    .vx-new__h { padding:10px 14px 8px; }
+    .inner-hero__desc { max-width:none; }
+    .inner-hero { padding:24px 96px 22px; }
+    .inner-hero__title { font-size:54px; line-height:62px; margin-bottom:6px; }
+    .inner-hero__desc { font-size:16px; line-height:24px; }
+    .cards-section.vx-ready { padding-top:26px; }
+    .vx-cat__subs { display:none; }
+    .vx-new .video-card__thumb { aspect-ratio:16/7.5; }
+    .vx-new .video-card__title { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .vx-cat--g { --c:#1A9E87; } .vx-cat--v { --c:#D4920A; } .vx-cat--e { --c:#C8102E; }
+    .vx-new { border:1px solid #E4E4EC; border-radius:22px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+    .vx-new__h { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#121117; padding:12px 16px 10px; }
+    .vx-new__h i { width:8px; height:8px; border-radius:50%; background:#C8102E; box-shadow:0 0 0 4px rgba(200,16,46,.15); }
+    .vx-new .video-card { border:0 !important; border-radius:0; box-shadow:none !important; display:flex !important; flex-direction:column; flex:1; }
+    .vx-new .video-card__body { padding:12px 16px 8px; }
+    .vx-new .video-card__title { font-size:15.5px !important; line-height:22px !important; margin-bottom:0; }
+    .vx-new .video-card__pdf-wrap { padding:4px 16px 14px; margin-top:auto; }
+    .vx-new .video-card__play-btn { width:44px; height:44px; }
+    .vx-levels { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px; font-size:14px; font-weight:700; color:#4D4C5C; }
+    .vx-levels a { text-decoration:none; color:#121117; border:1px solid #E4E4EC; background:#fff; border-radius:30px; padding:7px 14px; font-weight:800; font-size:13px; transition:border-color .2s, background .2s; }
+    .vx-levels a:hover, .vx-levels a.on { border-color:#D4920A; background:#FFF8E8; }
+    .vx-panel { scroll-margin-top:90px; margin-top:34px; }
+    .vx-crumb { font-size:13px; font-weight:700; color:#4D4C5C; margin-bottom:6px; }
+    .vx-crumb a { color:#4D4C5C; text-decoration:none; cursor:pointer; } .vx-crumb a:hover { color:#D4920A; }
+    .vx-h { font-family:'Noto Sans',sans-serif; font-weight:800; font-size:28px; line-height:1.2; color:#121117; margin-bottom:6px; display:flex; align-items:center; gap:10px; }
+    .vx-p { font-size:15px; color:#4D4C5C; line-height:1.6; max-width:820px; margin-bottom:18px; }
+    .vx-subs { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+    .vx-sub { --c:#1A9E87; text-align:left; font:inherit; cursor:pointer; background:#fff; border:1.5px solid #E4E4EC; border-radius:18px; padding:18px 18px 16px; display:flex; flex-direction:column; gap:6px; transition:border-color .2s, transform .2s, box-shadow .2s; }
+    .vx-sub:hover { border-color:var(--c); transform:translateY(-3px); box-shadow:0 18px 34px -24px rgba(18,17,23,.5); }
+    .vx-sub.on { border-color:var(--c); background:color-mix(in srgb, var(--c) 7%, #fff); box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
+    .vx-sub__k { font-size:11px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:var(--c); }
+    .vx-sub__t { font-family:'Noto Sans',sans-serif; font-weight:800; font-size:18px; color:#121117; line-height:1.25; }
+    .vx-sub__d { font-size:13px; color:#4D4C5C; line-height:1.5; flex:1; }
+    .vx-sub__n { font-size:12.5px; font-weight:800; color:#121117; margin-top:4px; }
+    .vx-list { scroll-margin-top:90px; margin-top:30px; }
+    .vx-list .videos-grid { margin-bottom:20px; }
+    .vx-extra { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+    .vx-extra a { display:inline-flex; align-items:center; gap:8px; background:#121117; color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:10px 18px; border-radius:10px; }
+    .vx-extra a.light { background:#fff; color:#121117; border:1.5px solid #D4920A; }
+    .vx-soon { font-size:14px; color:#4D4C5C; background:#F7F7FA; border-radius:12px; padding:14px 18px; margin-bottom:18px; }
+    .video-card.vx-hit { animation:vxhit 2.4s ease; }
+    @keyframes vxhit { 0%,60% { box-shadow:0 0 0 4px #D4920A; } 100% { box-shadow:none; } }
+    @media (max-width: 1100px) {
+      .vx-top { grid-template-columns:repeat(3, 1fr); }
+      .vx-new { grid-column:1 / -1; flex-direction:row; }
+      .vx-new .video-card { flex-direction:row; }
+      .vx-new .video-card__link { display:flex; flex:1; }
+      .vx-new .video-card__thumb { width:240px; flex-shrink:0; }
+    }
+    @media (max-width: 768px) {
+      .inner-hero { padding:18px 20px 18px; } .inner-hero__title { font-size:31px; line-height:38px; } .inner-hero__desc { font-size:15px; line-height:22px; }
+      .cards-section.vx-ready { padding-top:20px; }
+      .vx-top { grid-template-columns:1fr; gap:12px; }
+      .vx-cat { padding:16px; border-radius:18px; }
+      .vx-cat__ico { width:44px; height:44px; font-size:21px; }
+      .vx-cat__t { font-size:19px; flex:1; }
+      .vx-cat__d { flex-basis:100%; font-size:13px; }
+      .vx-cat__subs { display:none; }
+      .vx-cat__go { flex-basis:100%; margin-top:0; }
+      .vx-new { flex-direction:column; }
+      .vx-new .video-card, .vx-new .video-card__link { flex-direction:column; display:flex; }
+      .vx-new .video-card__thumb { width:100%; }
+      .vx-subs { grid-template-columns:1fr; gap:10px; }
+      .vx-h { font-size:22px; }
+    }
+  </style>
+  <div id="vx" hidden>
+    <div class="vx-top" id="vxTop"></div>
+    <div class="vx-levels" id="vxLevels"></div>
+    <div class="vx-panel" id="vxPanel" hidden></div>
+    <div class="vx-list" id="vxList" hidden></div>
+  </div>
+
 
   <!-- FEATURED VIDEO -->
   <div id="featured" class="level-section level-anchor">
@@ -1038,6 +1145,176 @@ function thumbErr(img,id){var s=img.getAttribute('data-step')||'0';
   document.querySelectorAll("[data-show-from]").forEach(function (e) {
     if (Date.parse(e.getAttribute("data-show-from")) <= Date.now()) e.removeAttribute("data-show-from");
   });
+</script>
+<script>
+/* ── Explorador: categoría › subcategoría › vídeos. Reutiliza las tarjetas existentes (mismos id). ── */
+(function () {
+  var L = function (es, en) { return '<span class="lang-en">' + en + '</span><span class="lang-es">' + es + '</span>'; };
+  var CATS = [
+    { id:'gramatica', cls:'g', ico:'📘', es:'Gramática', en:'Grammar',
+      d:{ es:'Las estructuras del español explicadas paso a paso, del primer día al nivel avanzado.', en:'How Spanish works, explained step by step, from day one to advanced.' },
+      subs:[
+        { id:'gramatica-principiante', k:{es:'A1–A2', en:'A1–A2'}, es:'Principiante', en:'Beginner',
+          d:{ es:'Lo esencial para empezar: ser y estar, el género, muy y mucho…', en:'The essentials: ser and estar, gender, muy and mucho…' },
+          v:['video-ser-estar','video-genero','video-presentarte-short','video-muy-mucho','video-cd-prep-a-short'] },
+        { id:'gramatica-intermedio', k:{es:'A2–B2', en:'A2–B2'}, es:'Intermedio', en:'Intermediate',
+          d:{ es:'Gustar, verbos con y sin preposición, ya y todavía, la doble negación…', en:'Gustar, verbs with and without prepositions, ya and todavía, double negation…' },
+          v:['video-gustar','video-genero-ii','video-ya-todavia','video-desde-short','video-doble-negacion','video-escuchar-esperar-buscar-pedir','video-verbos-preposicion','video-recordar-acordarse-short','video-ducir'] },
+        { id:'gramatica-avanzado', k:{es:'C1–C2', en:'C1–C2'}, es:'Avanzado', en:'Advanced',
+          d:{ es:'Un español cuidado y preciso: registro formal y escritura.', en:'Careful, precise Spanish: formal register and writing.' },
+          v:['video-carta-formal'], soon:true }
+      ] },
+    { id:'vocabulario', cls:'v', ico:'💬', es:'Vocabulario', en:'Vocabulary',
+      d:{ es:'Palabras y expresiones que usamos de verdad, con su significado y su contexto.', en:'Words and expressions people really use, with their meaning and context.' },
+      subs:[
+        { id:'vocabulario-dia-a-dia', k:{es:'Para comunicarte', en:'To communicate'}, es:'Día a día y trabajo', en:'Daily life and work',
+          d:{ es:'Las fechas, el hotel, el trabajo, cómo decir que estás cansado…', en:'Dates, the hotel, work, how to say you are tired…' },
+          v:['video-fechas','video-en-el-hotel','video-cansado','video-trabajo-1','video-trabajo-2'] },
+        { id:'vocabulario-expresiones', k:{es:'Lengua y cultura', en:'Language and culture'}, es:'Palabras y expresiones españolas', en:'Spanish words and expressions',
+          d:{ es:'Sobremesa, tardear, dar la vuelta a la tortilla, los gestos…', en:'Sobremesa, tardear, turning the tortilla, gestures…' },
+          v:['video-tortilla-origen','video-sobremesa-short','video-tardear-short','video-noche','video-gestos'] },
+        { id:'vocabulario-matices', k:{es:'Para afinar', en:'Fine-tuning'}, es:'Matices, sufijos y anglicismos', en:'Nuances, suffixes and anglicisms',
+          d:{ es:'Los sentidos de «alto», el sufijo -azo y las palabras inglesas en español.', en:'The meanings of «alto», the suffix -azo and English words in Spanish.' },
+          v:['video-alto','video-azo','video-azo-golpe','video-anglicismos'] }
+      ] },
+    { id:'errores', cls:'e', ico:'⚠️', es:'Errores frecuentes del español', en:'Common mistakes in Spanish',
+      d:{ es:'Errores de uso de la lengua que cometen los estudiantes… y también muchos nativos. Cada vídeo explica la forma correcta.', en:'Mistakes in how the language is used, made by learners… and by many native speakers too. Each video explains the correct form.' },
+      subs:[
+        { id:'errores-conjugacion', k:{es:'Verbos', en:'Verbs'}, es:'Errores de conjugación', en:'Conjugation mistakes',
+          d:{ es:'¿Conducí o conduje? ¿Andé o anduve? ¿Callaos o callaros? Las formas verbales que más dudas dan.', en:'Conducí or conduje? Andé or anduve? Callaos or callaros? The verb forms people doubt most.' },
+          v:['video-ducir-ef','video-andar-preterito-ef','video-satisfacer','video-callaos'] },
+        { id:'errores-ortografia', k:{es:'Escritura y sonido', en:'Writing and sound'}, es:'Ortografía, tildes y pronunciación', en:'Spelling, accents and pronunciation',
+          d:{ es:'Cuándo se pone tilde, «súper bien» o «superbién», «a ver» o «haber», «Nobel»…', en:'When to write an accent, «súper bien» or «superbién», «a ver» or «haber», «Nobel»…' },
+          v:['video-agudas','video-examen','video-superbien','video-a-ver-haber','video-nobel'],
+          extra:'<a href="juego-cazador-de-tildes.html">🎮 ' + L('Juega: El cazador de tildes','Play: The Accent Hunter') + '</a>' },
+        { id:'errores-confusiones', k:{es:'Palabras', en:'Words'}, es:'Palabras y expresiones que se confunden', en:'Words and phrases people mix up',
+          d:{ es:'Jugar o tocar, onceavo o undécimo, contra más o cuanto más, delante mía o delante de mí…', en:'Jugar or tocar, onceavo or undécimo, contra más or cuanto más, delante mía or delante de mí…' },
+          v:['video-jugar','video-onceavo','video-prever-proveer','video-contra-mas','video-delante-mia','video-adelante-ef','video-espira-expira-ef'] }
+      ],
+      extra:'<a class="light" href="free-pdf.html#errores-frecuentes">⬇ ' + L('Descarga las fichas de «Errores frecuentes»','Download the «Common mistakes» study cards') + '</a>' }
+  ];
+  var LEVELS = [
+    { id:'principiante', es:'Principiante · A1–A2', en:'Beginner · A1–A2' },
+    { id:'intermedio', es:'Intermedio · B1–B2', en:'Intermediate · B1–B2' },
+    { id:'avanzado', es:'Avanzado · C1–C2', en:'Advanced · C1–C2' }
+  ];
+
+  var section = document.querySelector('.cards-section'), vx = document.getElementById('vx');
+  if (!section || !vx) return;
+  var byId = {}, levelIds = {};
+  document.querySelectorAll('.cards-section > .level-section .video-card[id]').forEach(function (c) { byId[c.id] = c; });
+  LEVELS.forEach(function (l) {
+    levelIds[l.id] = Array.prototype.map.call(document.querySelectorAll('#' + l.id + ' .video-card[id]'), function (c) { return c.id; });
+  });
+  var live = function (id) { var c = byId[id]; return c && !c.hasAttribute('data-show-from'); };
+  var count = function (ids) { return ids.filter(live).length; };
+  var nVid = function (n) { return n + ' ' + L(n === 1 ? 'vídeo' : 'vídeos', n === 1 ? 'video' : 'videos'); };
+  var findSub = function (sid) { var r = null; CATS.forEach(function (c) { c.subs.forEach(function (s) { if (s.id === sid) r = [c, s]; }); }); return r; };
+
+  // Tarjetas principales + última subida
+  var top = document.getElementById('vxTop');
+  top.innerHTML = CATS.map(function (c) {
+    var n = c.subs.reduce(function (a, s) { return a + count(s.v); }, 0);
+    return '<button type="button" class="vx-cat vx-cat--' + c.cls + '" data-cat="' + c.id + '">' +
+      '<div class="vx-cat__ico">' + c.ico + '</div><div class="vx-cat__t">' + L(c.es, c.en) + '</div>' +
+      '<div class="vx-cat__d">' + L(c.d.es, c.d.en) + '</div>' +
+      '<div class="vx-cat__subs">' + c.subs.map(function (s) { return '<span>' + L(s.es, s.en) + '</span>'; }).join('') + '</div>' +
+      '<div class="vx-cat__go"><span>' + c.subs.length + ' ' + L('apartados','sections') + ' · ' + nVid(n) + '</span><b>' + L('Explorar', 'Explore') + ' →</b></div></button>';
+  }).join('') + '<div class="vx-new" id="vxNew"><div class="vx-new__h"><i></i>' + L('Última subida', 'Latest upload') + '</div></div>';
+  var feat = Array.prototype.filter.call(document.querySelectorAll('#featured .featured-grid > .video-card[data-feature-from]'), function (c) { return c.style.display !== 'none'; })[0];
+  if (feat) document.getElementById('vxNew').appendChild(feat); else document.getElementById('vxNew').remove();
+
+  document.getElementById('vxLevels').innerHTML = '<span>' + L('¿Prefieres verlos todos por nivel?', 'Prefer to see them all by level?') + '</span>' +
+    LEVELS.map(function (l) { return '<a href="#' + l.id + '" data-level="' + l.id + '">' + L(l.es, l.en) + '</a>'; }).join('');
+
+  var panel = document.getElementById('vxPanel'), list = document.getElementById('vxList');
+  var mark = function () {
+    var h = location.hash.slice(1);
+    document.querySelectorAll('.vx-cat').forEach(function (b) { b.classList.toggle('on', b.dataset.cat === state.cat); });
+    document.querySelectorAll('.vx-sub').forEach(function (b) { b.classList.toggle('on', b.dataset.sub === state.sub); });
+    document.querySelectorAll('.vx-levels a').forEach(function (a) { a.classList.toggle('on', a.dataset.level === state.level); });
+  };
+  var state = {};
+  var fill = function (ids, title, desc, extra, soon) {
+    var grid = document.createElement('div'); grid.className = 'videos-grid';
+    ids.forEach(function (id) { if (byId[id]) grid.appendChild(byId[id]); });
+    list.innerHTML = '<h3 class="vx-h">' + title + '</h3>' + (desc ? '<p class="vx-p">' + desc + '</p>' : '') +
+      (soon ? '<div class="vx-soon">' + L('Pronto habrá más vídeos de este nivel. Mientras tanto, prepara el C1 y el C2 con las <a href="dele.html#c1">guías DELE</a> y los <a href="dele-modelos.html#simulacros">simulacros gratis</a>.', 'More videos for this level are coming soon. Meanwhile, prepare C1 and C2 with the <a href="dele.html#c1">DELE guides</a> and the <a href="dele-modelos.html#simulacros">free mock exams</a>.') + '</div>' : '');
+    list.appendChild(grid);
+    if (extra) { var e = document.createElement('div'); e.className = 'vx-extra'; e.innerHTML = extra; list.appendChild(e); }
+    list.hidden = false;
+  };
+  function openCat(cid, scroll) {
+    var c = CATS.filter(function (x) { return x.id === cid; })[0]; if (!c) return;
+    state = { cat:cid };
+    panel.innerHTML = '<div class="vx-crumb"><a data-home>' + L('Vídeos', 'Videos') + '</a> › ' + L(c.es, c.en) + '</div>' +
+      '<h2 class="vx-h">' + L(c.es, c.en) + '</h2><p class="vx-p">' + L(c.d.es, c.d.en) + ' ' + L('Elige un apartado:', 'Choose a section:') + '</p>' +
+      '<div class="vx-subs">' + c.subs.map(function (s) {
+        return '<button type="button" class="vx-sub" style="--c:' + getComputedStyle(document.querySelector('.vx-cat--' + c.cls)).getPropertyValue('--c') + '" data-sub="' + s.id + '">' +
+          '<div class="vx-sub__k">' + L(s.k.es, s.k.en) + '</div><div class="vx-sub__t">' + L(s.es, s.en) + '</div>' +
+          '<div class="vx-sub__d">' + L(s.d.es, s.d.en) + '</div><div class="vx-sub__n">' + nVid(count(s.v)) + ' →</div></button>';
+      }).join('') + '</div>' + (c.extra ? '<div class="vx-extra" style="margin-top:16px">' + c.extra + '</div>' : '');
+    panel.hidden = false; list.hidden = true; list.innerHTML = '';
+    mark();
+    if (scroll) panel.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function openSub(sid, scroll) {
+    var f = findSub(sid); if (!f) return;
+    var c = f[0], s = f[1];
+    if (state.cat !== c.id) openCat(c.id, false);
+    state = { cat:c.id, sub:sid };
+    fill(s.v, L(s.es, s.en) + ' <span style="font-size:15px;font-weight:700;color:#4D4C5C">· ' + L(s.k.es, s.k.en) + '</span>', L(s.d.es, s.d.en), s.extra, s.soon);
+    mark();
+    if (scroll) list.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function openLevel(lid, scroll) {
+    var l = LEVELS.filter(function (x) { return x.id === lid; })[0]; if (!l) return;
+    state = { level:lid };
+    panel.hidden = true; panel.innerHTML = '';
+    fill(levelIds[lid], L('Todos los vídeos', 'All videos') + ' · ' + L(l.es, l.en), '', '', lid === 'avanzado');
+    mark();
+    if (scroll) list.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function route(scroll) {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return;
+    var alias = { 'errores-frecuentes':'errores', 'acentuacion':'errores-ortografia', 'featured':'' };
+    if (h in alias) h = alias[h];
+    if (CATS.some(function (c) { return c.id === h; })) return openCat(h, scroll);
+    if (findSub(h)) return openSub(h, scroll);
+    if (levelIds[h]) return openLevel(h, scroll);
+    if (/^video-/.test(h)) {
+      var base = h.replace(/-featured$/, '');
+      var hit = null; CATS.forEach(function (c) { c.subs.forEach(function (s) { if (s.v.indexOf(base) > -1 && !hit) hit = s.id; }); });
+      if (!hit) LEVELS.forEach(function (l) { if (!hit && levelIds[l.id].indexOf(base) > -1) hit = 'L:' + l.id; });
+      if (!hit) return;
+      if (hit.indexOf('L:') === 0) openLevel(hit.slice(2), false); else openSub(hit, false);
+      var card = byId[base];
+      if (card) { var go = function () { card.scrollIntoView({ behavior:'auto', block:'center' }); }; card.classList.add('vx-hit'); setTimeout(go, 80); setTimeout(go, 450); if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(go, 50); }); }
+    }
+  }
+  top.addEventListener('click', function (e) {
+    var b = e.target.closest('.vx-cat'); if (!b) return;
+    history.replaceState(null, '', '#' + b.dataset.cat); openCat(b.dataset.cat, true);
+  });
+  panel.addEventListener('click', function (e) {
+    if (e.target.closest('[data-home]')) { history.replaceState(null, '', location.pathname); state = {}; panel.hidden = true; list.hidden = true; mark(); vx.scrollIntoView({ behavior:'smooth' }); return; }
+    var b = e.target.closest('.vx-sub'); if (!b) return;
+    history.replaceState(null, '', '#' + b.dataset.sub); openSub(b.dataset.sub, true);
+  });
+  document.getElementById('vxLevels').addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-level]'); if (!a) return;
+    e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.level); openLevel(a.dataset.level, true);
+  });
+  window.addEventListener('hashchange', function () { route(true); });
+
+  section.classList.add('vx-ready'); vx.hidden = false;
+  route(false);
+  if (location.hash && !/^#video-/.test(location.hash)) {
+    var tgt = !list.hidden && state.sub || state.level ? list : panel;
+    if (!tgt.hidden) setTimeout(function () { tgt.scrollIntoView({ block:'start' }); }, 30);
+  }
+})();
 </script>
 <script src="i18n.js?v=13"></script>
 <script>
