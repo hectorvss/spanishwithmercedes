@@ -53,6 +53,23 @@
     .dm-hero__stats { display:flex; gap:40px; margin-top:48px; padding-top:28px; border-top:1px solid rgba(255,255,255,.1); flex-wrap:wrap; }
     .dm-hero__stats b { display:block; font-family:'Noto Sans',sans-serif; font-size:34px; font-weight:900; color:var(--gold); line-height:1; }
     .dm-hero__stats span { font-size:12px; letter-spacing:1.3px; text-transform:uppercase; color:rgba(255,255,255,.55); }
+    /* cabecera compacta: los simulacros se ven en la primera pantalla */
+    .dm-hero { padding:40px 96px 34px; }
+    .dm-hero__eyebrow { margin-bottom:14px; padding:5px 14px 5px 6px; font-size:11px; }
+    .dm-hero__title { font-size:46px; line-height:1.08; letter-spacing:-1px; margin-bottom:12px; max-width:1100px; }
+    .dm-hero__sub { font-size:16px; line-height:1.55; max-width:860px; }
+    .dm-jump { margin-top:22px; }
+    .dm-jump a { padding:10px 18px; font-size:13.5px; }
+    .dm-hero__stats { display:none; }
+    .dm-hero__bg { font-size:200px; bottom:-40px; }
+    #simulacros { padding-top:40px; }
+    .dm-hero__sub { font-size:15px; max-width:1060px; }
+    .dm-quick { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:22px; }
+    .dm-quick__l { font-weight:900; font-size:16px; color:#fff; margin-right:4px; }
+    .dm-quick a { display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:#fff; font-weight:900; font-size:15px; padding:9px 16px 9px 9px; border-radius:14px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); transition:transform .2s, background .2s, box-shadow .2s; }
+    .dm-quick a b { width:34px; height:34px; border-radius:10px; background:var(--lv); display:inline-flex; align-items:center; justify-content:center; font-size:14px; box-shadow:0 6px 16px -6px var(--lv); }
+    .dm-quick a:hover { transform:translateY(-2px); background:rgba(255,255,255,.16); box-shadow:0 12px 24px -12px var(--lv); }
+    .dm-jump { margin-top:16px; }
 
     /* ── SECCIONES ── */
     .dm-section { max-width:1280px; margin:0 auto; padding:84px 80px; }
@@ -229,9 +246,12 @@
       .dm-hero__bg { font-size:200px; }
     }
     @media (max-width: 768px) {
-      .dm-hero { padding:56px 20px 44px; }
-      .dm-hero__title { font-size:40px; letter-spacing:-.8px; }
-      .dm-hero__sub { font-size:16px; }
+      .dm-hero { padding:28px 20px 26px; }
+      .dm-hero__title { font-size:30px; letter-spacing:-.6px; }
+      .dm-hero__sub { font-size:14.5px; }
+      .dm-jump { gap:8px; margin-top:16px; } .dm-jump a { padding:8px 14px; font-size:13px; }
+      #simulacros { padding-top:30px; }
+      .dm-quick { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; } .dm-quick__l { grid-column:1/-1; font-size:15px; } .dm-quick a { padding:4px; font-size:0; gap:0; justify-content:center; border-radius:12px; } .dm-quick a b { width:100%; height:38px; font-size:15px; }
       .dm-hero__stats { gap:24px; }
       .dm-hero__stats b { font-size:26px; }
       .dm-hero__bg { font-size:140px; bottom:-20px; }
@@ -338,8 +358,17 @@
     <span class="lang-en">Everything you need in one place: practice exams for every level with audio and answers, the official 2027 exam dates with registration deadlines, timed interactive mock exams for every level (A1 to C2) and free tools to train like on exam day.</span>
     <span class="lang-es">Todo en un solo sitio: exámenes de práctica de todos los niveles con audio y soluciones, las fechas oficiales de 2027 con su cierre de inscripción, simulacros interactivos cronometrados de todos los niveles (de A1 a C2) y herramientas gratuitas para entrenar como el día del examen.</span>
   </p>
+  <div class="dm-quick">
+    <span class="dm-quick__l"><span class="lang-en">⏱ Take a free mock exam:</span><span class="lang-es">⏱ Haz un simulacro gratis:</span></span>
+    <a class="c-A" href="simulacro-dele-a1.html"><b>A1</b><span class="lang-en">Start</span><span class="lang-es">Empezar</span></a>
+    <a class="c-A" href="simulacro-dele-a2.html"><b>A2</b><span class="lang-en">Start</span><span class="lang-es">Empezar</span></a>
+    <a class="c-B" href="simulacro-dele-b1.html"><b>B1</b><span class="lang-en">Start</span><span class="lang-es">Empezar</span></a>
+    <a class="c-B" href="simulacro-dele-b2.html"><b>B2</b><span class="lang-en">Start</span><span class="lang-es">Empezar</span></a>
+    <a class="c-C" href="simulacro-dele-c1.html"><b>C1</b><span class="lang-en">Start</span><span class="lang-es">Empezar</span></a>
+    <a class="c-C" href="simulacro-dele-c2.html"><b>C2</b><span class="lang-en">Start</span><span class="lang-es">Empezar</span></a>
+  </div>
   <div class="dm-jump">
-    <a href="#simulacros" class="alt"><span class="lang-en">⏱ Free mock exams A1–C2</span><span class="lang-es">⏱ Simulacros gratis A1–C2</span></a>
+    <a href="#simulacros"><span class="lang-en">⏱ All mock exams</span><span class="lang-es">⏱ Todos los simulacros</span></a>
     <a href="#modelos"><span class="lang-en">📋 Exam structure</span><span class="lang-es">📋 Estructura del examen</span></a>
     <a href="#convocatorias"><span class="lang-en">📅 2027 dates</span><span class="lang-es">📅 Convocatorias 2027</span></a>
     <a href="#herramientas"><span class="lang-en">🧰 Tools</span><span class="lang-es">🧰 Herramientas</span></a>
