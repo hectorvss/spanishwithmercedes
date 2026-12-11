@@ -288,6 +288,7 @@ function thumbErr(img,id){var s=img.getAttribute('data-step')||'0';
     .vx-levels { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px; font-size:14px; font-weight:700; color:#4D4C5C; }
     .vx-levels a { text-decoration:none; color:#121117; border:1px solid #E4E4EC; background:#fff; border-radius:30px; padding:7px 14px; font-weight:800; font-size:13px; transition:border-color .2s, background .2s; }
     .vx-levels a:hover, .vx-levels a.on { border-color:#D4920A; background:#FFF8E8; }
+    .vx-top { scroll-margin-top:90px; }
     .vx-panel { scroll-margin-top:90px; margin-top:34px; }
     .vx-crumb { font-size:13px; font-weight:700; color:#4D4C5C; margin-bottom:6px; }
     .vx-crumb a { color:#4D4C5C; text-decoration:none; cursor:pointer; } .vx-crumb a:hover { color:#D4920A; }
@@ -1233,6 +1234,7 @@ function thumbErr(img,id){var s=img.getAttribute('data-step')||'0';
     document.querySelectorAll('.vx-levels a').forEach(function (a) { a.classList.toggle('on', a.dataset.level === state.level); });
   };
   var state = {};
+  var wide = function () { return window.matchMedia('(min-width: 900px)').matches; };
   var fill = function (ids, title, desc, extra, soon) {
     var grid = document.createElement('div'); grid.className = 'videos-grid';
     ids.forEach(function (id) { if (byId[id]) grid.appendChild(byId[id]); });
@@ -1254,7 +1256,7 @@ function thumbErr(img,id){var s=img.getAttribute('data-step')||'0';
       }).join('') + '</div>' + (c.extra ? '<div class="vx-extra" style="margin-top:16px">' + c.extra + '</div>' : '');
     panel.hidden = false; list.hidden = true; list.innerHTML = '';
     mark();
-    if (scroll) panel.scrollIntoView({ behavior:'smooth', block:'start' });
+    if (scroll) (wide() ? top : panel).scrollIntoView({ behavior:'smooth', block:'start' });
   }
   function openSub(sid, scroll) {
     var f = findSub(sid); if (!f) return;
@@ -1309,8 +1311,12 @@ function thumbErr(img,id){var s=img.getAttribute('data-step')||'0';
   section.classList.add('vx-ready'); vx.hidden = false;
   route(false);
   if (location.hash && !/^#video-/.test(location.hash)) {
-    var tgt = !list.hidden && state.sub || state.level ? list : panel;
-    if (!tgt.hidden) setTimeout(function () { tgt.scrollIntoView({ block:'start' }); }, 30);
+    var tgt = !list.hidden && state.sub || state.level ? list : (panel.hidden || !wide() ? panel : top);
+    if (!tgt.hidden) {
+      var goTgt = function () { tgt.scrollIntoView({ block:'start' }); };
+      setTimeout(goTgt, 30);
+      if (document.readyState !== 'complete') window.addEventListener('load', function () { if (Math.abs(tgt.getBoundingClientRect().top - 90) > 40) setTimeout(goTgt, 30); });
+    }
   }
 })();
 </script>
