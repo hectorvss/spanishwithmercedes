@@ -1294,7 +1294,9 @@ function thumbErr(img,id){var s=img.getAttribute('data-step')||'0';
   }
   top.addEventListener('click', function (e) {
     var b = e.target.closest('.vx-cat'); if (!b) return;
-    history.replaceState(null, '', '#' + b.dataset.cat); openCat(b.dataset.cat, true);
+    history.replaceState(null, '', '#' + b.dataset.cat); openCat(b.dataset.cat, false);
+    // Al pulsar una tarjeta, bajar a sus apartados (antes volvía a las tarjetas y parecía no hacer nada)
+    panel.scrollIntoView({ behavior:'smooth', block:'start' });
   });
   panel.addEventListener('click', function (e) {
     if (e.target.closest('[data-home]')) { history.replaceState(null, '', location.pathname); state = {}; panel.hidden = true; list.hidden = true; mark(); vx.scrollIntoView({ behavior:'smooth' }); return; }
