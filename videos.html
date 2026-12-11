@@ -310,6 +310,39 @@ function thumbErr(img,id){var s=img.getAttribute('data-step')||'0';
     .vx-soon { font-size:14px; color:#4D4C5C; background:#F7F7FA; border-radius:12px; padding:14px 18px; margin-bottom:18px; }
     .video-card.vx-hit { animation:vxhit 2.4s ease; }
     @keyframes vxhit { 0%,60% { box-shadow:0 0 0 4px #D4920A; } 100% { box-shadow:none; } }
+    /* cabecera más compacta (como en DELE) para que las tarjetas se vean enteras al entrar */
+    @media (min-width: 769px) {
+      .inner-hero { padding:18px 96px 16px; }
+      .inner-hero__title { font-size:44px; line-height:50px; margin-bottom:4px; }
+      .inner-hero__desc { font-size:14.5px; line-height:1.45; }
+      .cards-section.vx-ready { padding-top:20px; }
+    }
+    @media (min-width: 1101px) and (max-height: 820px) {
+      .inner-hero { padding:12px 96px 10px; }
+      .inner-hero__title { font-size:36px; line-height:42px; margin-bottom:2px; }
+      .inner-hero__desc { font-size:13.5px; line-height:1.4; }
+      .cards-section.vx-ready { padding-top:14px; }
+      .vx-cat { padding:14px 16px 12px; row-gap:6px; grid-template-columns:40px 1fr; }
+      .vx-cat__ico { width:40px; height:40px; font-size:19px; border-radius:12px; }
+      .vx-cat__t { font-size:18px; }
+      .vx-cat__d { font-size:12.5px; line-height:1.4; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+      .vx-cat__go { font-size:13px; } .vx-cat__go b { padding:6px 11px; font-size:12.5px; }
+      .vx-new__h { padding:8px 14px 6px; }
+      .vx-new .video-card__thumb { aspect-ratio:16/6.5; }
+      .vx-levels { margin-top:12px; }
+    }
+    @media (min-width: 1101px) and (max-height: 640px) {
+      .inner-hero > :not(.inner-hero__title):not(.inner-hero__desc) { display:none; }
+      .inner-hero__title { font-size:30px; line-height:36px; }
+      .inner-hero__desc { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; overflow:hidden; }
+      .cards-section.vx-ready { padding-top:10px; }
+      .vx-cat__d { -webkit-line-clamp:2; }
+      .vx-new .video-card__thumb { aspect-ratio:16/4.2; }
+      .vx-new .video-card__body { padding:6px 14px 2px; }
+      .vx-new .video-card__title { -webkit-line-clamp:1 !important; font-size:14px !important; }
+      .vx-new .video-card__pdf-wrap { padding:2px 14px 10px; }
+      .vx-new__h { padding:6px 14px 4px; }
+    }
     @media (max-width: 1100px) {
       .vx-top { grid-template-columns:repeat(3, 1fr); }
       .vx-new { grid-column:1 / -1; flex-direction:row; }
