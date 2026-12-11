@@ -1234,7 +1234,6 @@ function thumbErr(img,id){var s=img.getAttribute('data-step')||'0';
     document.querySelectorAll('.vx-levels a').forEach(function (a) { a.classList.toggle('on', a.dataset.level === state.level); });
   };
   var state = {};
-  var wide = function () { return window.matchMedia('(min-width: 900px)').matches; };
   var fill = function (ids, title, desc, extra, soon) {
     var grid = document.createElement('div'); grid.className = 'videos-grid';
     ids.forEach(function (id) { if (byId[id]) grid.appendChild(byId[id]); });
@@ -1256,7 +1255,7 @@ function thumbErr(img,id){var s=img.getAttribute('data-step')||'0';
       }).join('') + '</div>' + (c.extra ? '<div class="vx-extra" style="margin-top:16px">' + c.extra + '</div>' : '');
     panel.hidden = false; list.hidden = true; list.innerHTML = '';
     mark();
-    if (scroll) (wide() ? top : panel).scrollIntoView({ behavior:'smooth', block:'start' });
+    if (scroll) top.scrollIntoView({ behavior:'smooth', block:'start' });
   }
   function openSub(sid, scroll) {
     var f = findSub(sid); if (!f) return;
@@ -1311,7 +1310,7 @@ function thumbErr(img,id){var s=img.getAttribute('data-step')||'0';
   section.classList.add('vx-ready'); vx.hidden = false;
   route(false);
   if (location.hash && !/^#video-/.test(location.hash)) {
-    var tgt = !list.hidden && state.sub || state.level ? list : (panel.hidden || !wide() ? panel : top);
+    var tgt = !list.hidden && state.sub || state.level ? list : (panel.hidden ? panel : top);
     if (!tgt.hidden) {
       var goTgt = function () { tgt.scrollIntoView({ block:'start' }); };
       setTimeout(goTgt, 30);
