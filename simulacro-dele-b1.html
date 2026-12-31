@@ -788,7 +788,7 @@ function finishWriting(timeUp){
   const upd = () => { const sc = (S.self.w0?.score || 0) + (S.self.w1?.score || 0); S.scores.p3 = sc; save(); document.getElementById('barProgress').innerHTML = `${L('Nota estimada','Estimated mark')}: ${fmtPts(sc)} / 25`; };
   bindRubric(upd); upd();
   const act = app.querySelector('.sx-actions');
-  act.innerHTML = `${timeUp ? `<p style="width:100%">${L('⏰ Se acabó el tiempo.','⏰ Time is up.')}</p>` : ''}<button class="sx-btn sx-btn--primary" onclick="renderHome()">${L('Guardar y volver a las pruebas','Save & back to the tests')}</button><button class="sx-btn" onclick="renderResults()">${L('Ver mi resultado global','See my overall result')}</button>`;
+  act.innerHTML = `${timeUp ? `<p style="width:100%">${L('⏰ Se acabó el tiempo.','⏰ Time is up.')}</p>` : ''}<button class="sx-btn sx-btn--primary" onclick="renderHome()">${L('Guardar y volver a las pruebas','Save & back to the tests')}</button><button class="sx-btn" onclick="renderResults()">${L('Ver mi resultado global','See my overall result')}</button><a class="sx-btn" href="correo-dele-b1.html">${L('✍️ Aprender a escribir el correo','✍️ Learn to write the email')}</a>`;
   document.getElementById('after0').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
@@ -913,7 +913,7 @@ renderHome();
     dropdown.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => dropdown.classList.remove('active'), 100); });
   });
 </script>
-<script src="search.js?v=73"></script>
+<script src="search.js?v=74"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};</script>
