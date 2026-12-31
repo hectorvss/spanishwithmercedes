@@ -82,11 +82,15 @@
     .ce-mail { border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#fff; }
     .ce-mail__top { background:var(--soft); border-bottom:1px solid var(--line); padding:10px 20px; font-size:13px; color:var(--body); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .ce-mail__top b { color:var(--ink); }
-    .ce-row { display:grid; grid-template-columns:1.35fr 1fr; }
-    .ce-row + .ce-row { border-top:1px solid #F0F0F5; }
-    .ce-row > div { padding:12px 20px; font-size:15.5px; line-height:1.65; color:#2A2933; }
-    .ce-row > div:last-child { background:#FFFBF2; font-size:13.5px; line-height:1.5; color:var(--body); }
-    .ce-row > div:last-child b { display:block; color:var(--goldtx); font-size:13.5px; }
+    .ce-row { display:grid; grid-template-columns:1fr 1.45fr; }
+    .ce-row + .ce-row { border-top:1px solid var(--line); }
+    .ce-row--h { background:var(--soft); font-size:13.5px; font-weight:800; color:var(--ink); }
+    .ce-row--h > div { padding:10px 20px; display:flex; justify-content:space-between; gap:12px; } .ce-row--h span:last-child { font-weight:400; color:var(--body); }
+    .ce-tip { display:flex; gap:12px; background:#FFF8E8; padding:14px 18px 14px 20px; font-size:14px; line-height:1.5; color:var(--body); }
+    .ce-tip i { flex-shrink:0; width:28px; height:28px; border-radius:9px; background:var(--gold); color:var(--ink); font-style:normal; font-weight:800; font-size:14.5px; display:flex; align-items:center; justify-content:center; }
+    .ce-tip b { display:block; color:var(--ink); font-size:15.5px; line-height:1.4; }
+    .ce-txt { padding:14px 20px; font-size:15.5px; line-height:1.65; color:#2A2933; }
+    .ce-txt small { display:none; }
     .ce-row mark { background:#FFE9B8; color:inherit; padding:0 3px; border-radius:4px; }
 
     .ce-segs { padding:16px 20px; font-size:15.5px; line-height:2.05; color:#2A2933; }
@@ -157,7 +161,9 @@
       .ce-steps { padding:0 8px; } .ce-steps button { flex-direction:column; gap:4px; font-size:12px; text-align:center; padding:9px 2px 7px; }
       .ce-wrap { padding:18px 18px 36px; } .ce-wrap h2 { font-size:21px; }
       .ce-2, .ce-write, .ce-row, .ce-check, .ce-next { grid-template-columns:1fr; } .ce-crit { grid-template-columns:1fr 1fr; }
-      .ce-row > div { padding:11px 16px; } .ce-row > div:last-child { padding-top:9px; } .ce-task { padding:16px 18px; }
+      .ce-row--h { display:none; } .ce-tip { padding:12px 16px; }
+      .ce-txt { padding:12px 16px 16px 56px; } .ce-txt small { display:block; font-size:12.5px; font-weight:700; color:var(--muted); }
+      .ce-task { padding:16px 18px; }
       .ce-write textarea { min-height:260px; }
     }
     @media (max-width: 480px) { .ce-crit, .ce-pick { grid-template-columns:1fr; } }
@@ -376,11 +382,11 @@ function step1(){
 
 /* ── PASO 2 ── */
 const GOOD = [
-  ['¡Hola, Marta!', ['Saludo','Greeting'], ['Informal, porque es una amiga. Solo dos palabras.','Informal, because she is a friend. Just two words.']],
-  ['¡Enhorabuena! Me alegro muchísimo de la noticia: llevabas mucho tiempo esperando ese trabajo. Seguro que lo vas a hacer genial.', ['Punto 1: felicitar','Point 1: congratulate'], ['Felicita, explica por qué es importante y la anima.','Congratulates her, says why it matters and encourages her.']],
-  ['<mark>Sobre el piso,</mark> te recomiendo el barrio de Ruzafa. Está cerca del centro, hay muchos bares y tiendas, y el alquiler no es tan caro como en otras zonas. <mark>Además,</mark> hay mucho ambiente y es fácil conocer gente. Si quieres, este fin de semana busco anuncios por internet y te mando los que me gusten.', ['Punto 2: recomendar un barrio','Point 2: recommend an area'], ['Da un nombre y varias razones, y usa palabras del tema: barrio, alquiler, anuncios.','Gives a name and several reasons, and uses topic words: barrio, alquiler, anuncios.']],
-  ['<mark>Y con la mudanza,</mark> cuenta conmigo. Tengo coche y el sábado estoy libre, <mark>así que</mark> puedo ayudarte a llevar las cajas y a montar los muebles.', ['Punto 3: ofrecer ayuda','Point 3: offer help'], ['Dice cuándo, cómo y con qué. La oferta parece real.','Says when, how and with what. The offer feels real.']],
-  ['¡Nos vemos pronto en Valencia!<br>Un abrazo,<br>Lucía', ['Despedida','Closing'], ['Una frase cariñosa, la despedida y el nombre.','A warm line, the closing and the name.']],
+  ['¡Hola, Marta!', ['Saluda','Say hello'], ['En tono informal, porque es una amiga. Con dos palabras basta.','Keep it informal, because she is a friend. Two words are enough.']],
+  ['¡Enhorabuena! Me alegro muchísimo de la noticia: llevabas mucho tiempo esperando ese trabajo. Seguro que lo vas a hacer genial.', ['Felicítala por el trabajo','Congratulate her on the job'], ['Di por qué es una buena noticia y anímala.','Say why it is good news and encourage her.']],
+  ['<mark>Sobre el piso,</mark> te recomiendo el barrio de Ruzafa. Está cerca del centro, hay muchos bares y tiendas, y el alquiler no es tan caro como en otras zonas. <mark>Además,</mark> hay mucho ambiente y es fácil conocer gente. Si quieres, este fin de semana busco anuncios por internet y te mando los que me gusten.', ['Recomienda un barrio','Recommend an area'], ['Da un nombre y varias razones. Usa palabras del tema: barrio, alquiler, anuncios.','Give a name and several reasons. Use topic words: barrio, alquiler, anuncios.']],
+  ['<mark>Y con la mudanza,</mark> cuenta conmigo. Tengo coche y el sábado estoy libre, <mark>así que</mark> puedo ayudarte a llevar las cajas y a montar los muebles.', ['Ofrece tu ayuda','Offer your help'], ['Di cuándo, cómo y con qué. Así la oferta parece real.','Say when, how and with what, so the offer feels real.']],
+  ['¡Nos vemos pronto en Valencia!<br>Un abrazo,<br>Lucía', ['Despídete','Say goodbye'], ['Escribe una frase cariñosa, la despedida y tu nombre.','Write a warm line, the closing and your name.']],
 ];
 const BAD = {
   reg:  { es:'<b>El saludo es demasiado formal.</b> Marta es una amiga: «¡Hola, Marta!».', en:'<b>The greeting is too formal.</b> Marta is a friend: «¡Hola, Marta!».', hint:['El tono de una frase no es el adecuado','One sentence has the wrong tone'] },
@@ -391,12 +397,12 @@ const BAD = {
 };
 function step2(){
   app.innerHTML = `
-    <h2>${L('Este correo funciona. Mira por qué','This email works. See why')}</h2>
-    <p class="ce-lead">${L('Es una respuesta a la tarea de Marta. Los conectores están marcados en amarillo.','It answers Marta’s task. The linking words are highlighted in yellow.')}</p>
-    <div class="ce-mail"><div class="ce-mail__top"><span><b>${L('Para','To')}:</b> Marta</span><span>111 ${L('palabras','words')}</span></div>
-      ${GOOD.map(g => `<div class="ce-row"><div lang="es">${g[0]}</div><div><b>${L(g[1][0], g[1][1])}</b>${L(g[2][0], g[2][1])}</div></div>`).join('')}</div>
+    <h2>${L('Cinco consejos para un correo que funciona','Five tips for an email that works')}</h2>
+    <p class="ce-lead">${L('Primero lees el consejo y después ves cómo queda en el correo a Marta. Los conectores están en amarillo.','Read the tip first, then see how it looks in the email to Marta. Linking words are in yellow.')}</p>
+    <div class="ce-mail"><div class="ce-row ce-row--h"><div>${L('Consejo','Tip')}</div><div><span>${L('El correo a Marta','The email to Marta')}</span><span>111 ${L('palabras','words')}</span></div></div>
+      ${GOOD.map((g, i) => `<div class="ce-row"><div class="ce-tip"><i>${i + 1}</i><p><b>${L(g[1][0], g[1][1])}</b>${L(g[2][0], g[2][1])}</p></div><div class="ce-txt"><small>${L('En el correo','In the email')}</small><p lang="es">${g[0]}</p></div></div>`).join('')}</div>
 
-    <h3>${L('Este no. Encuentra los cinco problemas','This one doesn’t. Find the five problems')}</h3>
+    <h3>${L('Este otro correo no funciona. Encuentra los cinco problemas','This other email doesn’t work. Find the five problems')}</h3>
     <p class="ce-lead">${L('Es la misma tarea. Tiene 78 palabras y casi no hay errores de gramática. Pulsa las frases que cambiarías.','Same task. It has 78 words and hardly any grammar mistakes. Tap the sentences you would change.')}</p>
     <div class="ce-2"><div><div class="ce-mail"><div class="ce-mail__top"><span><b>${L('Para','To')}:</b> Marta</span><span>78 ${L('palabras','words')}</span></div><div class="ce-segs" id="bad" lang="es"></div></div><div class="ce-fb" id="badfb" aria-live="polite"></div></div>
       <div><p class="ce-count" id="cnt"></p><ol class="ce-found" id="found"></ol><button type="button" class="ce-btn" id="show">${L('Enséñame los que faltan','Show me the rest')}</button></div></div>
